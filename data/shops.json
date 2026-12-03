@@ -5631,5 +5631,32 @@
   "mom_note": "",
   "claimed": false,
   "flash_days": []
+ },
+ {
+  "name": "Mystic Cobra Tattoo",
+  "city": "San Luis Obispo",
+  "state": "CA",
+  "lat": 35.2803,
+  "lng": -120.6617,
+  "status": "live",
+  "source_url": "https://mysticcobra.tattoo/about",
+  "source_type": "website",
+  "checked_on": "2026-12-03",
+  "booking_method": "online",
+  "books_flash": "yes",
+  "specialties": [
+   "Black and grey",
+   "Fine line",
+   "Traditional",
+   "Realism",
+   "Blackwork"
+  ],
+  "instagram_url": "https://www.instagram.com/snakeystef_tattoo/",
+  "website": "https://mysticcobra.tattoo/",
+  "inink_url": "https://www.ininktattoobooking.com/artist/snakeystef_tattoo/flash",
+  "mom_owned": false,
+  "mom_note": "",
+  "claimed": false,
+  "flash_days": []
  }
 ]
