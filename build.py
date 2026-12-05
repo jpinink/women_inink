@@ -65,6 +65,10 @@ SPECIALTIES = ["Fine line", "Blackwork", "Black and grey", "Color", "Traditional
                "Ornamental", "Geometric", "Micro", "Handpoke", "Cover ups"]
 
 
+def state_path(name):
+    return "/tattoo/" + slugify(name) + ".html"
+
+
 def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
@@ -197,8 +201,28 @@ def main():
     from markupsafe import Markup
     J = lambda o: Markup(json.dumps(o, ensure_ascii=False).replace("</", "<\\/"))
     tabs = [{"key": r["key"], "tab": r["tab"], "href": r["href"]} for r in REGIONS]
+    # one page per country (REGIONS) plus one page per state or UK country, so searches like
+    # "women owned tattoo shop in Maine" have a page about that place to land on
+    pages = []
     for R in REGIONS:
-        shops = [s for s in all_shops if s["country"] == R["country"]]
+        country_shops = [s for s in all_shops if s["country"] == R["country"]]
+        present = {s["state"] for s in country_shops}
+        R = dict(R, area_links=[{"name": n, "href": state_path(n)} for c, n in STATES if c in present])
+        pages.append((R, country_shops))
+        for code, name in STATES:
+            st = [s for s in country_shops if s["state"] == code]
+            if not st:
+                continue
+            lats, lngs = [s["lat"] for s in st], [s["lng"] for s in st]
+            pad = 0.6 if len(st) == 1 else 0.25
+            pages.append((dict(R, path=state_path(name), file=state_path(name).lstrip("/"),
+                               title=f"Women Owned Tattoo Shops in {name} | Women in INK",
+                               h1=f"Women owned tattoo shops in {name}",
+                               lede=f"Find a women owned tattoo shop near you in {name}. See their work, catch their flash days and book your next tattoo.",
+                               area_long=name, area_links=[], state_page=True,
+                               bounds=json.dumps([[round(min(lngs) - pad, 3), round(min(lats) - pad, 3)],
+                                                  [round(max(lngs) + pad, 3), round(max(lats) + pad, 3)]])), st))
+    for R, shops in pages:
         present = {s["state"] for s in shops}
         states = [{"code": c, "name": n} for c, n in STATES if c in present]
         items = []
@@ -214,6 +238,7 @@ def main():
         week, _ = rows_for(shops)
         public = [dict({k: s[k] for k in ("slug", "shop_name", "city", "state", "lat", "lng")},
                        region=s["place_region"], fd=[[f["date"], f["end"]] for f in s["fd"]]) for s in shops]
+        (OUT / R["file"]).parent.mkdir(parents=True, exist_ok=True)
         (OUT / R["file"]).write_text(env.get_template("index.html").render(
             R=R, regions=tabs, shops=shops, states=states, count=len(shops), base_css=Markup(base_css),
             any_flash=any(s.get("books_flash") == "yes" for s in shops),
@@ -253,11 +278,13 @@ def main():
         "https://womeninink.uk/* https://womeninink.com/uk.html 301!\n"
         "https://www.womeninink.uk/* https://womeninink.com/uk.html 301!\n")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://womeninink.com/sitemap.xml\n")
+    paths = [R["path"] for R, _ in pages] + ["/flash-days.html", "/about.html", "/inink.html"]
+    today = datetime.date.today().isoformat()
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        "<url><loc>https://womeninink.com/</loc></url>\n<url><loc>https://womeninink.com/uk.html</loc></url>\n"
-        "<url><loc>https://womeninink.com/flash-days.html</loc></url>\n"
-        "<url><loc>https://womeninink.com/about.html</loc></url>\n<url><loc>https://womeninink.com/inink.html</loc></url>\n</urlset>\n")
+        + "".join(f"<url><loc>https://womeninink.com{p}</loc><lastmod>{today}</lastmod></url>\n" for p in paths)
+        + "</urlset>\n")
+    print("sitemap", len(paths), "pages")
     shops = all_shops
     print(f"built {len(shops)} listings into {OUT}")
 
