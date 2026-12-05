@@ -6,8 +6,9 @@
 <title>{{ R.title }}</title>
 <meta name="description" content="Find a women owned tattoo shop near you. {{ count }} shops in {{ R.area_long }}, with their flash, flash days and how to book.">
 <link rel="canonical" href="https://womeninink.com{{ R.path }}">
-<meta property="og:title" content="Women in INK: a map of women who tattoo">
+<meta property="og:title" content="{{ R.h1 }} | Women in INK">
 <meta property="og:description" content="Find a women owned tattoo shop near you, see their flash and book your next tattoo.">
+<meta property="og:site_name" content="Women in INK">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://womeninink.com{{ R.path }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,6 +144,10 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
 .dd-group { font-size: 12px; font-weight: 600; color: var(--purple); margin: 8px 0 2px; }
 .dd-clear { font: inherit; font-size: 13px; background: none; border: 0; color: var(--purple); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px 0 0; }
 .sooner { margin: -14px 0 22px; font-size: 16px; }
+.crumbs { margin: 6px 0 0; font-size: 14px; }
+.by-area { margin: 22px 0; }
+.by-area h2 { font-family: var(--serif); color: var(--purple); font-size: 22px; margin: 0 0 6px; }
+.by-area p { font-size: 15px; line-height: 1.9; }
 .linkbtn { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; color: var(--purple); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 </style>
 <script type="application/ld+json">{{ jsonld }}</script>
@@ -157,8 +162,9 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   <nav class="regions" aria-label="Choose a region">{% for x in regions %}<a href="{{ x.href }}"{% if x.key == R.key %} aria-current="page"{% endif %}>{{ x.tab }}</a>{% endfor %}</nav>
   <h1>{{ R.h1 }}</h1>
-  <p class="lede">{{ R.lede }}{% if R.key == 'us' %} We're adding 2 new states every week.{% endif %}</p>
-  {% if R.key == 'us' %}<p class="sooner">Shop that wants to be added sooner? <button type="button" class="linkbtn" data-form="addlisting">Click here</button></p>{% endif %}
+  {% if R.state_page %}<p class="crumbs"><a href="{{ R.href }}">All {{ R.tab }} shops</a></p>{% endif %}
+  <p class="lede">{{ R.lede }}{% if R.key == 'us' and not R.state_page %} We're adding 2 new states every week.{% endif %}</p>
+  {% if R.key == 'us' and not R.state_page %}<p class="sooner">Shop that wants to be added sooner? <button type="button" class="linkbtn" data-form="addlisting">Click here</button></p>{% endif %}
 
   {% if week %}
   <section class="week" id="this-week" aria-labelledby="week-title">
@@ -196,13 +202,13 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     <div class="list-col">
       <div class="dropdowns">
-        <details class="dd" id="dd-state">
+        {% if states|length > 1 %}<details class="dd" id="dd-state">
           <summary><span class="dd-name">{{ R.unit|capitalize }}</span><span class="dd-val" data-all="All">All</span></summary>
           <div class="dd-panel" role="group" aria-label="{{ R.filter_label }}">
             {% for s in states %}<label class="dd-opt"><input type="checkbox" class="f-state" value="{{ s.code }}" data-label="{{ s.name }}"> {{ s.name }}</label>
             {% endfor %}<button type="button" class="dd-clear">Clear</button>
           </div>
-        </details>
+        </details>{% endif %}
         {% if tag_groups %}<details class="dd" id="dd-style">
           <summary><span class="dd-name">Style</span><span class="dd-val" data-all="Any">Any</span></summary>
           <div class="dd-panel" role="group" aria-label="Filter by style">
@@ -259,6 +265,7 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
       {% endfor %}
       </ol>
       <p class="empty" id="empty" hidden>No shops match. Try another {{ R.unit }} or clear the search.</p>
+      {% if R.area_links %}<nav class="by-area" aria-label="Shops by {{ R.unit }}"><h2>Shops by {{ R.unit }}</h2><p>{% for x in R.area_links %}<a href="{{ x.href }}">{{ x.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p></nav>{% endif %}
       <div class="addshop"><strong>Don't see your shop?</strong><span>If you own or run a women owned shop in {{ R.area_long }}, add it here.</span><button type="button" class="btn solid" data-form="addlisting">Add your listing</button></div>
     </div>
   </div>
