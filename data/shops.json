@@ -5658,5 +5658,29 @@
   "mom_note": "",
   "claimed": false,
   "flash_days": []
+ },
+ {
+  "name": "Medusa's Tears Tattoo Studio",
+  "city": "Inglewood",
+  "state": "CA",
+  "lat": 33.9768,
+  "lng": -118.3533,
+  "status": "live",
+  "source_url": "https://www.instagram.com/medusas_tears/",
+  "source_type": "instagram",
+  "checked_on": "2026-12-08",
+  "booking_method": "online",
+  "books_flash": "no",
+  "specialties": [
+   "Color",
+   "Black and grey"
+  ],
+  "instagram_url": "https://www.instagram.com/medusas_tears/",
+  "website": "https://medusastears.com/",
+  "inink_url": "",
+  "mom_owned": true,
+  "mom_note": "",
+  "claimed": true,
+  "flash_days": []
  }
 ]
