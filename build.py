@@ -118,6 +118,13 @@ def prep_flash_days(s, today):
     return out
 
 
+def tag_url(u):
+    """The plain link (no JavaScript) still says the client came from Women in INK."""
+    if not u:
+        return ""
+    return u + ("&" if "?" in u else "?") + "src=wii"
+
+
 def booking_text(raw):
     r = (raw or "").lower().strip()
     if not r or r == "unknown":
@@ -173,6 +180,12 @@ def main():
         s.setdefault("instagram_url", "")
         s.setdefault("website", "")
         s.setdefault("inink_url", "")
+        # Booking pop-up: only for shops whose "popup" block is switched on in shops.json.
+        p = s.get("popup") or {}
+        s["popup"] = None
+        if p.get("on") and p.get("flash"):
+            s["popup"] = {"flash": p["flash"], "request": p.get("request", ""),
+                          "flash_open": tag_url(p["flash"]), "request_open": tag_url(p.get("request", ""))}
         s.setdefault("mom_owned", False)
         s.setdefault("mom_note", "")
         s.setdefault("claimed", False)

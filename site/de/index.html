@@ -203,6 +203,21 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
 .by-area h2 { font-family: var(--serif); color: var(--purple); font-size: 22px; margin: 0 0 6px; }
 .by-area p { font-size: 15px; line-height: 1.9; }
 .linkbtn { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; color: var(--purple); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Booking pop-up: April and Stef book without leaving Women in INK */
+.lf { position: fixed; inset: 0; z-index: 9999; background: rgba(23,19,27,.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.lf[hidden] { display: none; }
+.lf-box { position: relative; width: min(520px, 100%); height: min(880px, 100%); background: var(--paper); border: 3px solid var(--purple); outline: 4px solid var(--paper); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.lf-top { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--line); }
+.lf-top b { font-family: var(--serif); font-size: 22px; color: var(--purple); flex: 1; }
+.lf-x { font: 28px/1 system-ui, sans-serif; min-width: 44px; min-height: 44px; background: none; border: 0; cursor: pointer; color: var(--ink); }
+.lf-tabs { display: flex; gap: 8px; padding: 10px 14px; }
+.lf-tabs[hidden] { display: none; }
+.lf-tabs button { flex: 1; font: inherit; font-size: 15px; padding: 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.lf-tabs button[aria-pressed="true"] { background: var(--purple); color: var(--paper); border-color: var(--purple); }
+.lf-frame { flex: 1; border: 0; width: 100%; background: #0A0A0A; }
+.lf-foot { font-size: 13px; color: var(--soft); padding: 8px 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; }
+@media (max-width: 600px) { .lf { padding: 12px 10px calc(12px + env(safe-area-inset-bottom)); } .lf-box { height: 100%; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Women owned tattoo shops in Delaware", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "TattooParlor", "name": "B13 Tattoos", "address": {"@type": "PostalAddress", "addressLocality": "Newark", "addressRegion": "DE", "addressCountry": "US"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "TattooParlor", "name": "Black Fern Tattoo", "address": {"@type": "PostalAddress", "addressLocality": "Wilmington", "addressRegion": "DE", "addressCountry": "US"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "TattooParlor", "name": "By Her Hand Tattoos", "address": {"@type": "PostalAddress", "addressLocality": "Wilmington", "addressRegion": "DE", "addressCountry": "US"}, "url": "https://byherhandtattoos.com/", "sameAs": ["https://www.instagram.com/byherhand.tattoos/"]}}, {"@type": "ListItem", "position": 4, "item": {"@type": "TattooParlor", "name": "Poppycock Tattoo", "address": {"@type": "PostalAddress", "addressLocality": "Wilmington", "addressRegion": "DE", "addressCountry": "US"}, "url": "http://poppycocktattoo.com", "sameAs": ["https://www.instagram.com/poppycocktattoo"]}}]}</script>
 <!-- Cloudflare Web Analytics: paste the one line snippet from Cloudflare here -->
@@ -723,6 +738,42 @@ dlg.querySelectorAll('form').forEach(f => f.addEventListener('submit', async e =
     btn.disabled = false;
   }
 }));
+</script>
+<div class="lf" id="lf" hidden role="dialog" aria-modal="true" aria-labelledby="lf-title">
+  <div class="lf-box">
+    <div class="lf-top"><b id="lf-title"></b><button type="button" class="lf-x" id="lf-x" aria-label="Close">&times;</button></div>
+    <div class="lf-tabs" id="lf-tabs"><button type="button" data-tab="flash">Book flash</button><button type="button" data-tab="request">Custom request</button></div>
+    <iframe class="lf-frame" id="lf-frame" title="Booking" allow="payment"></iframe>
+    <div class="lf-foot"><span>Secure booking by InINK</span><a id="lf-open" href="#" target="_blank" rel="noopener">Open in a new tab</a></div>
+  </div>
+</div>
+<script>
+// Booking pop-up (like a tour site's "Book now" window). The buttons are plain links, so
+// with no JavaScript they still open the booking page in a new tab.
+(function(){
+var lf=document.getElementById('lf'),fr=document.getElementById('lf-frame'),open=document.getElementById('lf-open'),tabs=document.getElementById('lf-tabs'),shop=null,last=null;
+var page='wii'+location.pathname.replace(/\.html$/,'').replace(/\/$/,'/home');
+function tag(u,inFrame){ try{ var x=new URL(u); if(x.protocol!=='https:'||!/(^|\.)(ininktattoobooking\.com|inink\.app)$/.test(x.hostname)) return 'about:blank'; x.searchParams.set('src','wii'); x.searchParams.set('ref',page); if(inFrame) x.searchParams.set('embed','1'); return x.href; }catch(e){ return 'about:blank'; } }
+function show(form){
+  var u=shop.getAttribute('data-popup-'+form); if(!u) return;
+  open.href=tag(u,false); fr.src=tag(u,true);
+  tabs.querySelectorAll('[data-tab]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-tab')===form)); });
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-book]'); if(!b) return;
+  var li=b.closest('[data-popup-flash]'); if(!li) return;
+  if(e.metaKey||e.ctrlKey||e.shiftKey) return;
+  e.preventDefault(); shop=li; last=b;
+  document.getElementById('lf-title').textContent=li.getAttribute('data-shop');
+  tabs.hidden=!li.getAttribute('data-popup-request');
+  lf.hidden=false; document.body.style.overflow='hidden';
+  show(b.getAttribute('data-book')); document.getElementById('lf-x').focus();
+  try{ navigator.sendBeacon && window.WII_TRACK && navigator.sendBeacon(window.WII_TRACK, JSON.stringify({shop:li.id,form:b.getAttribute('data-book'),page:page})); }catch(_){}
+});
+lf.addEventListener('click',function(e){ var t=e.target.closest('[data-tab]'); if(t){ show(t.getAttribute('data-tab')); return; } if(e.target===lf||e.target.closest('#lf-x')) close(); });
+function close(){ lf.hidden=true; document.body.style.overflow=''; fr.src='about:blank'; if(last) last.focus(); }
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!lf.hidden) close(); });
+})();
 </script>
 </body>
 </html>
