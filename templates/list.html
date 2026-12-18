@@ -1,0 +1,13 @@
+{% extends "_layout.html" %}{% from "_card.html" import card %}
+{% block main %}
+<h1>{{ h1 }}</h1>
+<p class="answer">{{ answer }}</p>
+{% if style %}<p class="sub">{{ style.name }} is also called {{ style.aka }}. {{ style.look }}</p>{% else %}<p class="sub">Every shop here is owned by a woman. See their work on Instagram, then book the way they ask.</p>{% endif %}
+{% if group_by_state %}
+  {% for st, items in shops|groupby('state_name') %}<h2>{{ st }}</h2><ul class="cards">{% for s in items %}{{ card(s) }}{% endfor %}</ul>{% endfor %}
+{% else %}
+  <ul class="cards">{% for s in shops %}{{ card(s) }}{% endfor %}</ul>
+{% endif %}
+{% if nearby %}<h2>{{ nearby_title }}</h2><p class="links-list">{% for c in nearby %}<a href="{{ c.url }}">{{ c.name }}</a>{% if c.n %} ({{ c.n }}){% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+{% if more %}<h2>More</h2><ul class="facts">{% for m in more %}<li><a href="{{ m.url }}">{{ m.name }}</a></li>{% endfor %}<li><a href="/faq/">How to find a woman tattoo artist, deposits and AI ideas</a></li></ul>{% endif %}
+{% endblock %}

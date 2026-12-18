@@ -1,0 +1,70 @@
+{
+  "_note": "Fuller profiles for shops that book on InINK. Real facts only, each with its source. approved_by_artist must be true before a profile is treated as final.",
+  "the-darling-grey-north-conway": {
+    "approved_by_artist": false,
+    "artist": "April",
+    "handle": "thedarlingapril",
+    "role": "tattoo artist at The Darling Grey Tattoo",
+    "street": "48 Kearsarge Road",
+    "styles": ["Black and grey", "Illustrative", "Fine line"],
+    "bio": [
+      "April is a tattoo artist at The Darling Grey Tattoo, 48 Kearsarge Road, North Conway, New Hampshire.",
+      "In her own words, she is a black and grey illustrative tattoo artist with an appreciation for fine and bold line work, as well as American Traditional inspired pieces.",
+      "Her flash is on InINK with prices, from $85, so you can pick a piece, pick a time and book online.",
+      "April is also one of the two women who run InINK, the flash booking site that makes Women in INK."
+    ],
+    "from_price": 85,
+    "book_url": "https://www.ininktattoobooking.com/artist/thedarlingapril/flash",
+    "flash": [
+      ["1535ba45-3f90-43cf-8719-7ee1959d71c8", "Ornamental Heart"],
+      ["dd8f95c7-e0e0-42c0-bf5a-b4771ed113c6", "Ornamental Flower"],
+      ["76536e2a-997a-4741-8b6b-f234ca6b9bba", "Lotus Flame"],
+      ["ac8f58a0-c576-4fa0-b27b-4b3211a2a9fa", "Curled Lotus"],
+      ["e032f8c6-8c5c-4fe4-b9d2-e6da3ab9440d", "Petal Point"],
+      ["4dfff44c-d60f-4fcd-95dc-87f3edc0218e", "Crescent Charm"],
+      ["276663f8-8eee-4cb0-9ede-50706018308e", "Lace Spine"],
+      ["4bf2e695-a588-4708-b6ca-de1c8d09d249", "Petal Cascade"]
+    ],
+    "qa": [
+      ["What do you tattoo?", "Black and grey illustrative tattoos, with an appreciation for fine and bold line work, as well as American Traditional inspired pieces."],
+      ["Why did you start InINK?", "I needed something to make this process easier. Whatever it was, it needed to streamline the booking process and make it easier and less time consuming for the artist and the client."],
+      ["How do I book?", "Pick a flash piece on my InINK page, choose a size and a time, and pay the deposit there. No DMs needed."]
+    ],
+    "links": [["Instagram", "https://www.instagram.com/thedarlingapril/"]],
+    "sources": "InINK studio page bio and address, InINK flash page prices (Dec 18, 2026), approved quote in InINK_Artist_Quotes.md (Nov 10, 2026)"
+  },
+  "mystic-cobra-tattoo-san-luis-obispo": {
+    "approved_by_artist": false,
+    "artist": "Stef Cootware",
+    "handle": "snakeystef_tattoo",
+    "role": "owner and tattoo artist",
+    "street": "1075 Court Street",
+    "styles": ["Black and grey", "Traditional", "Neo traditional", "Cover ups", "Fine line"],
+    "bio": [
+      "Stef Cootware owns Mystic Cobra Tattoo at 1075 Court Street in downtown San Luis Obispo, California.",
+      "She has been tattooing for 22 years and specializes in black and grey animals and traditional styles.",
+      "Consultations are free, walk ins are welcome when there is room, and her flash is on InINK with prices, from $106, so you can book a piece online."
+    ],
+    "from_price": 106,
+    "book_url": "https://www.ininktattoobooking.com/artist/snakeystef_tattoo/flash",
+    "flash": [
+      ["98e73ab9-fdf9-48ec-af98-618e503bd64c", "Bear Spirit"],
+      ["61dc830f-c9e8-4466-8b86-4727dbc8545f", "If it fits, it sits: cat"],
+      ["3e0c6569-588c-42ca-bdb9-7376f204a1d8", "Rabbit"],
+      ["a4761dfc-e57e-4577-86b3-3c9523827db0", "Masks"],
+      ["b6771629-820f-4671-b885-e666b94be4f5", "Caterpillar"],
+      ["6b4a003d-f632-41be-b4fa-fefc55d9938f", "Heart flower"],
+      ["a2fe980c-4663-400e-9f47-3e1e7bcd7887", "Sunny cloud"],
+      ["dd4a4b02-d7f8-48df-b838-928687b20e25", "Grapes"]
+    ],
+    "qa": [
+      ["What do you love to tattoo?", "Black and grey animals and traditional styles. I love helping clients create tattoos they are excited about at a budget that works for them."],
+      ["Are consultations free?", "Yes. Consults are free and take 15 to 30 minutes."],
+      ["Is there a deposit?", "Yes, $100 to book, or $200 for a large drawing. It comes off your total when the tattoo is done."],
+      ["Do you do cover ups?", "Yes. Bring a photo of the old tattoo to a free consult."]
+    ],
+    "links": [["Instagram", "https://www.instagram.com/snakeystef_tattoo/"], ["Her website", "https://mysticcobra.tattoo/"]],
+    "own_site_when_launched": "https://mystic-cobra-tattoo.netlify.app",
+    "sources": "Her CO:CREATE profile text and InINK bio (via /mnt/project-files/artist-sites), InINK flash page prices (Dec 18, 2026)"
+  }
+}

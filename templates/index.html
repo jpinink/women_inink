@@ -157,12 +157,13 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
 <div class="wrap">
   <header class="site-head">
     <a class="lockup" href="/"><span class="name">Women in INK</span><span class="tag">a map of women who tattoo</span></a>
-    <nav><a href="/flash-days.html">Flash days</a><a href="/about.html">How listings work</a><a href="/inink.html">About InINK</a></nav>
+    <nav><a href="/styles/">Styles</a><a href="/faq/">Questions</a><a href="/flash-days.html">Flash days</a><a href="/about.html">How listings work</a><a href="/inink.html">About InINK</a></nav>
   </header>
 
   <nav class="regions" aria-label="Choose a region">{% for x in regions %}<a href="{{ x.href }}"{% if x.key == R.key %} aria-current="page"{% endif %}>{{ x.tab }}</a>{% endfor %}</nav>
   <h1>{{ R.h1 }}</h1>
   {% if R.state_page %}<p class="crumbs"><a href="{{ R.href }}">All {{ R.tab }} shops</a></p>{% endif %}
+  {% if R.answer %}<p class="lede" style="font-size:19px;margin-bottom:8px"><strong>{{ R.answer }}</strong></p>{% endif %}
   <p class="lede">{{ R.lede }}{% if R.key == 'us' and not R.state_page %} We're adding 2 new states every week.{% endif %}</p>
   {% if R.key == 'us' and not R.state_page %}<p class="sooner">Shop that wants to be added sooner? <button type="button" class="linkbtn" data-form="addlisting">Click here</button></p>{% endif %}
 
@@ -223,7 +224,7 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
       <div class="toggles">
         {% if any_flash %}<label><input type="checkbox" id="f-flash"> Has flash</label>{% endif %}
         {% if any_mom %}<label><input type="checkbox" id="f-mom"> Mom owned</label>{% endif %}
-        {% if any_inink %}<label><input type="checkbox" id="f-inink"> Book flash on InINK</label>{% endif %}
+        {% if any_inink %}<label><input type="checkbox" id="f-inink"> Books online</label>{% endif %}
         {% if any_fd %}<label><input type="checkbox" id="f-fd"> Flash day this week</label>{% endif %}
       </div>
       <div class="near"><button type="button" class="chip near-btn">Near me</button>
@@ -235,7 +236,7 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
       {% for s in shops %}
         <li class="shop" id="{{ s.slug }}" data-slug="{{ s.slug }}" data-state="{{ s.state }}" data-spec="{{ s.spec_keys }}" data-flash="{{ 1 if s.books_flash == 'yes' else 0 }}" data-mom="{{ 1 if s.mom_owned else 0 }}" data-inink="{{ 1 if s.inink_url else 0 }}" data-text="{{ s.search_text }}">
           <h2><button type="button" class="show-on-map">{{ s.shop_name }}</button></h2>
-          <p class="place">{{ s.city }}, {{ s.place_region }}<span class="dist"></span>{% if s.claimed %}<span class="badge claimed">Claimed by the shop</span>{% endif %}</p>
+          <p class="place">{{ s.city }}, {{ s.place_region }}<span class="dist"></span>{% if s.inink_url %}<span class="badge claimed">Books online</span>{% endif %}{% if s.claimed %}<span class="badge claimed">Claimed by the shop</span>{% endif %}</p>
           <p class="tagline"><a href="{{ s.source_url }}" rel="nofollow noopener" target="_blank" title="Where they say it">Women owned</a>{% for x in s.tagline_rest %}<span>{{ x }}</span>{% endfor %}</p>
           {% if s.tags %}<ul class="specs" aria-label="Styles">{% for x in s.tags %}<li title="{{ x.hint }}">{{ x.label }}</li>{% endfor %}</ul>{% endif %}
           {% if s.inink_url %}<p class="source on-inink">On InINK: <a href="{{ s.inink_url }}" rel="noopener" target="_blank">see their flash and book</a>.</p>{% endif %}
@@ -248,8 +249,9 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
           </div>{% endif %}
           <div class="links">
             {% if s.instagram_url %}<a class="btn solid" href="{{ s.instagram_url }}" rel="noopener" target="_blank">See their work</a>{% endif %}
-            {% if s.inink_url %}<a class="btn solid" href="{{ s.inink_url }}" rel="noopener" target="_blank">Book flash</a>{% endif %}
+            {% if s.inink_url %}<a class="btn solid" href="{{ s.inink_url }}" rel="noopener" target="_blank">Book</a>{% endif %}
             {% if s.website %}<a class="btn" href="{{ s.website }}" rel="noopener" target="_blank">Website</a>{% endif %}
+            {% if s.url %}<a class="btn" href="{{ s.url }}">Details</a>{% endif %}
           </div>
           <details class="owner">
             <summary>Is this your shop?</summary>
@@ -265,6 +267,8 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
       {% endfor %}
       </ol>
       <p class="empty" id="empty" hidden>No shops match. Try another {{ R.unit }} or clear the search.</p>
+      {% if R.city_links %}<nav class="by-area" aria-label="Shops by town"><h2>Shops by town</h2><p>{% for x in R.city_links %}<a href="{{ x.url }}">{{ x.name }}</a> ({{ x.n }}){% if not loop.last %} · {% endif %}{% endfor %}</p></nav>{% endif %}
+      {% if R.style_links %}<nav class="by-area" aria-label="Shops by style"><h2>Shops by style</h2><p>{% for x in R.style_links %}<a href="{{ x.url }}">{{ x.name }}</a> ({{ x.n }}){% if not loop.last %} · {% endif %}{% endfor %}</p></nav>{% endif %}
       {% if R.area_links %}<nav class="by-area" aria-label="Shops by {{ R.unit }}"><h2>Shops by {{ R.unit }}</h2><p>{% for x in R.area_links %}<a href="{{ x.href }}">{{ x.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p></nav>{% endif %}
       <div class="addshop"><strong>Don't see your shop?</strong><span>If you own or run a women owned shop in {{ R.area_long }}, add it here.</span><button type="button" class="btn solid" data-form="addlisting">Add your listing</button></div>
     </div>
@@ -280,7 +284,8 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
   <footer>
     <p>Women in INK is made by InINK, a flash booking site run by Jess and April, a working tattoo artist in Conway, NH. No shop pays to be listed, and nobody ranks higher for using InINK.</p>
     <p>Own a women owned shop? <button type="button" class="linklike" data-form="addlisting" style="all:unset;cursor:pointer;color:var(--purple);text-decoration:underline;text-underline-offset:3px">Add your listing</button>. Know one that should be here? <button type="button" class="linklike" data-form="suggest" style="all:unset;cursor:pointer;color:var(--purple);text-decoration:underline;text-underline-offset:3px">Suggest a shop</button>.</p>
-    <p><a href="/about.html">How listings work, privacy and terms</a></p>
+    <p>Sharing Women in INK? Tag <a href="https://instagram.com/ladiesoftattooingworldwide" rel="noopener" target="_blank">@ladiesoftattooingworldwide</a> and <a href="https://instagram.com/misselviatattoo" rel="noopener" target="_blank">@misselviatattoo</a>.</p>
+    <p><a href="/about.html">How listings work, privacy and terms</a> · <a href="/faq/">Questions</a> · <a href="/styles/">Tattoo styles in plain words</a></p>
   </footer>
 </div>
 

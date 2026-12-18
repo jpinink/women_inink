@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+<link rel="canonical" href="https://womeninink.com{{ path }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://womeninink.com{{ path }}">
+<meta property="og:site_name" content="Women in INK">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+{{ base_css }}
+main { max-width: 860px; }
+h1 { font-size: clamp(32px, 5vw, 54px); max-width: 20ch; }
+h2 { font-family: var(--serif); color: var(--purple); font-size: 26px; margin: 34px 0 10px; }
+h3 { font-size: 18px; margin: 0 0 4px; }
+.answer { font-size: 19px; max-width: 60ch; margin: 0 0 10px; }
+.sub { color: var(--soft); max-width: 62ch; }
+.crumbs { font-size: 14px; margin: 8px 0 0; color: var(--soft); }
+.crumbs a { color: var(--soft); }
+.cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; background: rgba(255,255,255,.35); }
+.card.inink { border-color: var(--purple); }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.place { font-size: 14px; color: var(--soft); margin: 0 0 6px; }
+.styles-line { font-size: 14px; margin: 0 0 8px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.btn { display: inline-block; font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 4px; border: 1px solid var(--purple); color: var(--purple); text-decoration: none; }
+.btn.solid { background: var(--purple); color: var(--paper); }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--rose); color: var(--ink); margin-left: 6px; vertical-align: 2px; }
+.badge.online { background: var(--purple); color: var(--paper); }
+.links-list { line-height: 2; }
+.flash { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 10px 0; }
+.flash a { display: block; text-decoration: none; color: var(--ink); font-size: 13px; }
+.flash img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; background: #fff; border: 1px solid var(--line); }
+dl.qa dt { font-weight: 600; margin-top: 14px; }
+dl.qa dd { margin: 4px 0 0; }
+.facts { padding-left: 20px; }
+.style-row { border-top: 1px solid var(--line); padding: 14px 0; }
+.share { font-size: 14px; }
+{% block css %}{% endblock %}
+</style>
+<script type="application/ld+json">{{ jsonld }}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <a class="lockup" href="/"><span class="name">Women in INK</span><span class="tag">a map of women who tattoo</span></a>
+    <nav><a href="/">US map</a><a href="/styles/">Styles</a><a href="/faq/">Questions</a><a href="/flash-days.html">Flash days</a></nav>
+  </header>
+  {% if crumbs %}<nav class="crumbs" aria-label="Breadcrumb">{% for c in crumbs %}{% if not loop.last %}<a href="{{ c.url }}">{{ c.name }}</a> / {% else %}<span aria-current="page">{{ c.name }}</span>{% endif %}{% endfor %}</nav>{% endif %}
+  <main>
+  {% block main %}{% endblock %}
+  </main>
+  <footer>
+    <p>Women in INK is made by InINK, a flash booking site run by Jess and April, a working tattoo artist in Conway, NH. No shop pays to be listed, and nobody ranks higher for using InINK.</p>
+    <p class="share">Sharing Women in INK? Tag {% for t in share_tags %}<a href="https://instagram.com/{{ t }}" rel="noopener" target="_blank">@{{ t }}</a>{% if not loop.last %} and {% endif %}{% endfor %}.</p>
+    <p><a href="/about.html">How listings work, privacy and terms</a> · <a href="/faq/">Questions</a> · <a href="/styles/">Tattoo styles</a></p>
+  </footer>
+</div>
+</body>
+</html>

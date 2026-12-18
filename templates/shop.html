@@ -1,0 +1,34 @@
+{% extends "_layout.html" %}{% from "_card.html" import card %}
+{% block main %}
+<h1>{{ s.shop_name }}</h1>
+<p class="answer">{% if p %}{{ p.artist }}, {{ p.role }}, {{ s.city }}, {{ s.state }}{% else %}Women owned tattoo shop in {{ s.city }}, {{ s.state }}{% endif %}{% if s.inink_url %} <span class="badge online">Books online</span>{% endif %}</p>
+<div class="btns">
+  {% if s.inink_url %}<a class="btn solid" href="{{ p.book_url if p else s.inink_url }}" rel="noopener" target="_blank">Book{% if p %} flash from ${{ p.from_price }}{% endif %}</a>{% endif %}
+  {% if s.instagram_url %}<a class="btn{% if not s.inink_url %} solid{% endif %}" href="{{ s.instagram_url }}" rel="noopener" target="_blank">@{{ s.handle }} on Instagram</a>{% endif %}
+  {% if s.website %}<a class="btn" href="{{ s.website }}" rel="noopener" target="_blank">Website</a>{% endif %}
+</div>
+{% if p %}
+<h2>About {{ p.artist.split(' ')[0] }}</h2>
+{% for line in p.bio %}<p>{{ line }}</p>{% endfor %}
+<h2>Flash you can book</h2>
+<p>Prices on InINK start from ${{ p.from_price }}, booking fee included. Tap a piece to book it.</p>
+<ul class="flash">{% for id, name in p.flash %}<li><a href="{{ p.book_url }}" rel="noopener" target="_blank"><img src="{{ flash_base }}{{ id }}.jpg" alt="{{ name }}, flash by {{ p.artist.split(' ')[0] }}" loading="lazy" width="300" height="300">{{ name }}</a></li>{% endfor %}</ul>
+{% if p.qa %}<h2>Q&amp;A with {{ p.artist.split(' ')[0] }}</h2><dl class="qa">{% for q, a in p.qa %}<dt>{{ q }}</dt><dd>{{ a }}</dd>{% endfor %}</dl>{% endif %}
+{% else %}
+<h2>About</h2>
+{% for line in about %}<p>{{ line }}</p>{% endfor %}
+{% endif %}
+<h2>The details</h2>
+<ul class="facts">
+  <li>Town: <a href="{{ s.city_url }}">{{ s.city }}, {{ s.state_name }}</a></li>
+  {% if p %}<li>Address: {{ p.street }}, {{ s.city }}, {{ s.state }}</li>{% endif %}
+  {% if styles %}<li>Styles: {% for x in styles %}<span title="Also called {{ x.aka }}">{{ x.name }}</span>{% if not loop.last %}, {% endif %}{% endfor %}</li>{% endif %}
+  <li>How to book: {% if s.inink_url %}online through InINK{% elif s.booking %}{{ s.booking|lower }}{% else %}ask the shop{% endif %}</li>
+  {% if s.handle %}<li>Instagram: <a href="{{ s.instagram_url }}" rel="noopener" target="_blank">@{{ s.handle }}</a></li>{% endif %}
+  <li>Women owned: <a href="{{ s.source_url }}" rel="nofollow noopener" target="_blank">where the shop says so</a> ({{ s.source_label }}, checked {{ s.checked }})</li>
+  {% if s.mom_owned %}<li>Mom owned{% if s.mom_note %}: “{{ s.mom_note }}”{% endif %}</li>{% endif %}
+</ul>
+{% if s.fd %}<h2>Upcoming flash days</h2><ul class="facts">{% for f in s.fd %}<li>{{ f.label }}{% if f.title %}: {{ f.title }}{% endif %}{% if f.offer %}. {{ f.offer }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+{% if same_city %}<h2>More women owned shops in {{ s.city }}</h2><ul class="cards">{% for x in same_city %}{{ card(x) }}{% endfor %}</ul>{% endif %}
+<p class="sub" style="margin-top:28px">Is this your shop? <a href="{{ s.map_url }}">Claim, fix or remove this listing</a>.</p>
+{% endblock %}

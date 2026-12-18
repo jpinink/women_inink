@@ -1,0 +1,6 @@
+{% extends "_layout.html" %}
+{% block main %}
+<h1>Finding a woman tattoo artist</h1>
+<p class="answer">Quick answers to what people ask before they book.</p>
+<dl class="qa">{% for q, a in faq %}<dt><h2 style="font-size:20px;margin:22px 0 4px">{{ q }}</h2></dt><dd>{{ a }}{% if 'style' in q %} <a href="/styles/">See tattoo styles in plain words</a>.{% endif %}</dd>{% endfor %}</dl>
+{% endblock %}
