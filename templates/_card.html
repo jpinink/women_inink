@@ -1,0 +1,10 @@
+{% macro card(s) %}<li class="card{% if s.inink_url %} inink{% endif %}">
+  <h3><a href="{{ s.url }}">{{ s.shop_name }}</a>{% if s.inink_url %}<span class="badge online">Books online</span>{% endif %}{% if s.claimed %}<span class="badge">Claimed by the shop</span>{% endif %}</h3>
+  <p class="place">{{ s.city }}, {{ s.state }}{% if s.handle %} · @{{ s.handle }}{% endif %}</p>
+  {% if s.style_names %}<p class="styles-line">{{ s.style_names|join(', ') }}</p>{% endif %}
+  <div class="btns">
+    {% if s.inink_url %}<a class="btn solid" href="{{ s.profile.book_url if s.profile else s.inink_url }}" rel="noopener" target="_blank">Book</a>{% endif %}
+    {% if s.instagram_url %}<a class="btn" href="{{ s.instagram_url }}" rel="noopener" target="_blank">See their work</a>{% endif %}
+    <a class="btn" href="{{ s.url }}">Details</a>
+  </div>
+</li>{% endmacro %}

@@ -1,0 +1,55 @@
+# Women in INK
+
+> A free map of women owned tattoo shops in the US and the UK, made by InINK. 215 US shops in 22 states and 163 towns as of December 18, 2026.
+
+- Every shop is women owned, and each listing links to where the shop says so itself (its website, an interview or its listing page).
+- Shops are added for free. No shop pays to be listed, and nobody ranks higher for using InINK.
+- Shops that take bookings on InINK show a Books online badge and a Book button.
+- Shop owners can claim, fix or remove their listing. Details: https://womeninink.com/about.html
+
+## States
+- [Connecticut](https://womeninink.com/ct/): 12 shops
+- [Maine](https://womeninink.com/me/): 5 shops
+- [Massachusetts](https://womeninink.com/ma/): 17 shops
+- [New Hampshire](https://womeninink.com/nh/): 12 shops
+- [New Jersey](https://womeninink.com/nj/): 21 shops
+- [New York](https://womeninink.com/ny/): 47 shops
+- [Rhode Island](https://womeninink.com/ri/): 7 shops
+- [Vermont](https://womeninink.com/vt/): 6 shops
+- [Georgia](https://womeninink.com/ga/): 4 shops
+- [Pennsylvania](https://womeninink.com/pa/): 11 shops
+- [Texas](https://womeninink.com/tx/): 8 shops
+- [Maryland](https://womeninink.com/md/): 5 shops
+- [Delaware](https://womeninink.com/de/): 4 shops
+- [Virginia](https://womeninink.com/va/): 8 shops
+- [North Carolina](https://womeninink.com/nc/): 8 shops
+- [South Carolina](https://womeninink.com/sc/): 3 shops
+- [Florida](https://womeninink.com/fl/): 10 shops
+- [Alabama](https://womeninink.com/al/): 5 shops
+- [Arizona](https://womeninink.com/az/): 6 shops
+- [California](https://womeninink.com/ca/): 2 shops
+- [Alaska](https://womeninink.com/ak/): 1 shop
+- [Ohio](https://womeninink.com/oh/): 13 shops
+
+## Styles
+- [Fine line](https://womeninink.com/styles/fine-line/): 60 shops. Also called dainty, delicate, minimalist or tiny tattoos.
+- [Traditional](https://womeninink.com/styles/traditional/): 28 shops. Also called American traditional or old school.
+- [Neo traditional](https://womeninink.com/styles/neo-traditional/): 13 shops. Also called modern old school.
+- [Black and grey](https://womeninink.com/styles/black-and-grey/): 45 shops. Also called shaded tattoos with no color.
+- [Realism](https://womeninink.com/styles/realism/): 38 shops. Also called realistic tattoos that look like a photo.
+- [Color](https://womeninink.com/styles/color/): 33 shops. Also called full color tattoos.
+- [Illustrative](https://womeninink.com/styles/illustrative/): 31 shops. Also called tattoos that look like a drawing.
+- [Blackwork](https://womeninink.com/styles/blackwork/): 17 shops. Also called bold black tattoos.
+- [Floral and botanical](https://womeninink.com/styles/floral/): 20 shops. Also called flower, plant and botanical tattoos.
+- [Cover ups](https://womeninink.com/styles/cover-ups/): 15 shops. Also called covering an old tattoo.
+- [Japanese](https://womeninink.com/styles/japanese/): 7 shops. Also called Japanese style or irezumi.
+- [Watercolor](https://womeninink.com/styles/watercolor/): 5 shops. Also called painted look tattoos.
+- [Lettering and script](https://womeninink.com/styles/lettering/): 6 shops. Also called names, words and quotes.
+- [Ornamental and geometric](https://womeninink.com/styles/ornamental/): 7 shops. Also called patterns, mandalas and shapes.
+
+## More
+- [Questions and answers](https://womeninink.com/faq/)
+- [Tattoo styles in plain words](https://womeninink.com/styles/)
+- [Flash days at women owned shops](https://womeninink.com/flash-days.html)
+- [UK map](https://womeninink.com/uk.html)
+- [About InINK](https://womeninink.com/inink.html)

@@ -1,0 +1,10 @@
+{% extends "_layout.html" %}
+{% block main %}
+<h1>Tattoo styles in plain words</h1>
+<p class="answer">Not sure what your idea is called? Find the look you want below, then see the women owned shops that do it.</p>
+{% for x in styles %}<div class="style-row">
+  <h2 style="margin:0 0 4px">{% if x.url %}<a href="{{ x.url }}">{{ x.name }}</a>{% else %}{{ x.name }}{% endif %}</h2>
+  <p style="margin:0">{{ x.look }} Also called {{ x.aka }}.</p>
+  <p class="place" style="margin-top:6px">{% if x.url %}<a href="{{ x.url }}">{{ x.n }} women owned shops</a>{% else %}{{ x.n }} shop{{ '' if x.n == 1 else 's' }} on the map so far{% endif %}</p>
+</div>{% endfor %}
+{% endblock %}

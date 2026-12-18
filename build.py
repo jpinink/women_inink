@@ -65,8 +65,16 @@ SPECIALTIES = ["Fine line", "Blackwork", "Black and grey", "Color", "Traditional
                "Ornamental", "Geometric", "Micro", "Handpoke", "Cover ups"]
 
 
-def state_path(name):
+def state_path(name, code=""):
+    # US states live at /tx/ (with town, style and shop pages under them); UK countries keep /tattoo/<name>.html
+    if code and code not in UK_CODES:
+        return "/" + code.lower() + "/"
     return "/tattoo/" + slugify(name) + ".html"
+
+
+def state_file(name, code=""):
+    p = state_path(name, code).lstrip("/")
+    return p + "index.html" if p.endswith("/") else p
 
 
 def slugify(s):
@@ -216,11 +224,14 @@ def main():
     tabs = [{"key": r["key"], "tab": r["tab"], "href": r["href"]} for r in REGIONS]
     # one page per country (REGIONS) plus one page per state or UK country, so searches like
     # "women owned tattoo shop in Maine" have a page about that place to land on
+    # town, shop, style and FAQ pages (pages.py); also gives the state pages their answer line and links
+    import pages as search_pages
+    extra_paths, state_extra = search_pages.build(env, OUT, all_shops, STATES, Markup(base_css), J, booking_text, TODAY)
     pages = []
     for R in REGIONS:
         country_shops = [s for s in all_shops if s["country"] == R["country"]]
         present = {s["state"] for s in country_shops}
-        R = dict(R, area_links=[{"name": n, "href": state_path(n)} for c, n in STATES if c in present])
+        R = dict(R, area_links=[{"name": n, "href": state_path(n, c)} for c, n in STATES if c in present])
         pages.append((R, country_shops))
         for code, name in STATES:
             st = [s for s in country_shops if s["state"] == code]
@@ -228,7 +239,9 @@ def main():
                 continue
             lats, lngs = [s["lat"] for s in st], [s["lng"] for s in st]
             pad = 0.6 if len(st) == 1 else 0.25
-            pages.append((dict(R, path=state_path(name), file=state_path(name).lstrip("/"),
+            ex = state_extra.get(code, {})
+            pages.append((dict(R, path=state_path(name, code), file=state_file(name, code), answer=ex.get("answer", ""),
+                               city_links=ex.get("city_links", []), style_links=ex.get("style_links", []),
                                title=f"Women Owned Tattoo Shops in {name} | Women in INK",
                                h1=f"Women owned tattoo shops in {name}",
                                lede=f"Find a women owned tattoo shop near you in {name}. See their work, catch their flash days and book your next tattoo.",
@@ -287,11 +300,16 @@ def main():
         base_css=Markup(base_css), upcoming=upcoming, week_count=len(week),
         updated=fmt_date(TODAY.isoformat()),
         jsonld=J({"@context": "https://schema.org", "@graph": events})))
+    # old US state addresses move to /tx/ style addresses
+    moved = "".join(f"/tattoo/{slugify(n)}.html {state_path(n, c)} 301\n" for c, n in STATES if c not in UK_CODES)
     (OUT / "_redirects").write_text(
         "https://womeninink.uk/* https://womeninink.com/uk.html 301!\n"
-        "https://www.womeninink.uk/* https://womeninink.com/uk.html 301!\n")
-    (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://womeninink.com/sitemap.xml\n")
-    paths = [R["path"] for R, _ in pages] + ["/flash-days.html", "/about.html", "/inink.html"]
+        "https://www.womeninink.uk/* https://womeninink.com/uk.html 301!\n" + moved)
+    bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
+            "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot"]
+    (OUT / "robots.txt").write_text("".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots)
+                                    + "User-agent: *\nAllow: /\n\nSitemap: https://womeninink.com/sitemap.xml\n")
+    paths = [R["path"] for R, _ in pages] + ["/flash-days.html", "/about.html", "/inink.html"] + extra_paths
     today = datetime.date.today().isoformat()
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
