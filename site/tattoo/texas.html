@@ -203,6 +203,21 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
 .by-area h2 { font-family: var(--serif); color: var(--purple); font-size: 22px; margin: 0 0 6px; }
 .by-area p { font-size: 15px; line-height: 1.9; }
 .linkbtn { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; color: var(--purple); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Booking pop-up: April and Stef book without leaving Women in INK */
+.lf { position: fixed; inset: 0; z-index: 9999; background: rgba(23,19,27,.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.lf[hidden] { display: none; }
+.lf-box { position: relative; width: min(520px, 100%); height: min(880px, 100%); background: var(--paper); border: 3px solid var(--purple); outline: 4px solid var(--paper); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.lf-top { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--line); }
+.lf-top b { font-family: var(--serif); font-size: 22px; color: var(--purple); flex: 1; }
+.lf-x { font: 28px/1 system-ui, sans-serif; min-width: 44px; min-height: 44px; background: none; border: 0; cursor: pointer; color: var(--ink); }
+.lf-tabs { display: flex; gap: 8px; padding: 10px 14px; }
+.lf-tabs[hidden] { display: none; }
+.lf-tabs button { flex: 1; font: inherit; font-size: 15px; padding: 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.lf-tabs button[aria-pressed="true"] { background: var(--purple); color: var(--paper); border-color: var(--purple); }
+.lf-frame { flex: 1; border: 0; width: 100%; background: #0A0A0A; }
+.lf-foot { font-size: 13px; color: var(--soft); padding: 8px 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; }
+@media (max-width: 600px) { .lf { padding: 12px 10px calc(12px + env(safe-area-inset-bottom)); } .lf-box { height: 100%; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Women owned tattoo shops in Texas", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "TattooParlor", "name": "Cora Mylene Tattoos", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}, "url": "https://www.coramylene.com/", "sameAs": ["https://www.instagram.com/cora.mylene/"]}}, {"@type": "ListItem", "position": 2, "item": {"@type": "TattooParlor", "name": "Patchwork Tattoo", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}, "url": "https://patchworktattoo.studio/"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "TattooParlor", "name": "Too Bad Tattoo Studio", "address": {"@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US"}, "url": "https://too-bad.vercel.app/", "sameAs": ["https://www.instagram.com/toobadtattoostudio/"]}}, {"@type": "ListItem", "position": 4, "item": {"@type": "TattooParlor", "name": "Mother's House", "address": {"@type": "PostalAddress", "addressLocality": "Dallas", "addressRegion": "TX", "addressCountry": "US"}, "sameAs": ["https://www.instagram.com/mothershousedallas/"]}}, {"@type": "ListItem", "position": 5, "item": {"@type": "TattooParlor", "name": "Trilogy Tattoo", "address": {"@type": "PostalAddress", "addressLocality": "Denton", "addressRegion": "TX", "addressCountry": "US"}, "url": "https://trilogytattoodenton.com/", "sameAs": ["https://www.instagram.com/trilogytattoodenton/"]}}, {"@type": "ListItem", "position": 6, "item": {"@type": "TattooParlor", "name": "Lilac Tattoo Studio", "address": {"@type": "PostalAddress", "addressLocality": "Fort Worth", "addressRegion": "TX", "addressCountry": "US"}, "url": "https://www.lilactattoo.com/", "sameAs": ["https://www.instagram.com/lilactattoostudio/"]}}, {"@type": "ListItem", "position": 7, "item": {"@type": "TattooParlor", "name": "Black Magick Tattoos", "address": {"@type": "PostalAddress", "addressLocality": "San Antonio", "addressRegion": "TX", "addressCountry": "US"}, "url": "https://www.blackmagicktattoos.com/", "sameAs": ["https://www.instagram.com/blackmagicktattoos/"]}}, {"@type": "ListItem", "position": 8, "item": {"@type": "TattooParlor", "name": "Wizardry Ink", "address": {"@type": "PostalAddress", "addressLocality": "San Antonio", "addressRegion": "TX", "addressCountry": "US"}, "url": "https://www.wizardryink.com/", "sameAs": ["https://www.instagram.com/wizardry.ink/"]}}]}</script>
 <!-- Cloudflare Web Analytics: paste the one line snippet from Cloudflare here -->
@@ -221,36 +236,11 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
   
 
   
-  <section class="week" id="this-week" aria-labelledby="week-title">
-    <h2 id="week-title">Flash days this week</h2>
-    <p class="sub"><a href="/flash-days.html">See all upcoming flash days</a></p>
-    <div class="near"><button type="button" class="chip near-btn">Near me</button>
-      <label>Within <select class="near-radius" aria-label="Distance"><option value="">any distance</option><option value="10">10 miles</option><option value="25">25 miles</option><option value="50" selected>50 miles</option><option value="100">100 miles</option></select></label>
-      <span class="why near-msg">Your location stays on your phone.</span></div>
-    <ol>
-    
-      <li class="wk" data-end="2026-12-11" data-slug="black-magick-tattoos-san-antonio">
-        <div class="when">Fri Dec 11<span class="dist"></span></div>
-        
-        <div class="who"><button type="button" class="show-on-map-week">Black Magick Tattoos</button></div>
-        <div class="what">San Antonio, TX. Walk in flash day with pre drawn flash made just for the event: cozy, whimsical fantasy and nature inspired designs. 12pm to 10pm.. Walk in on the day.</div>
-        
-        <a href="https://www.blackmagicktattoos.com/#events" rel="noopener" target="_blank">See their post</a>
-      </li>
-    
-    </ol>
-    <form name="flash-email" method="POST" data-netlify="true" netlify-honeypot="company" class="signup" data-inline="1">
-      <input type="hidden" name="form-name" value="flash-email">
-      <p class="hp"><label>Leave this empty <input name="company"></label></p>
-      <label class="hp" for="fe-email">Email</label>
-      <input id="fe-email" name="email" type="email" required placeholder="Get flash days by email" autocomplete="email">
-      <button class="btn solid" type="submit">Sign me up</button>
-    </form>
-  </section>
+  <p class="week-none"><a href="/flash-days.html">See upcoming flash days</a></p>
   
 
   <div class="layout">
-    <div class="map-col"><div id="map" role="region" aria-label="Map of the shops"></div><p class="legend"><span>Shop</span><span class="lfd">Flash day this week</span></p></div>
+    <div class="map-col"><div id="map" role="region" aria-label="Map of the shops"></div></div>
 
     <div class="list-col">
       <div class="dropdowns">
@@ -283,7 +273,7 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
         <label><input type="checkbox" id="f-flash"> Has flash</label>
         
         
-        <label><input type="checkbox" id="f-fd"> Flash day this week</label>
+        
       </div>
       <div class="near"><button type="button" class="chip near-btn">Near me</button>
         <label>Within <select class="near-radius" aria-label="Distance"><option value="">any distance</option><option value="10">10 miles</option><option value="25">25 miles</option><option value="50" selected>50 miles</option><option value="100">100 miles</option></select></label>
@@ -449,12 +439,7 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
           <ul class="specs" aria-label="Styles"><li title="Thin, soft linework. Light and subtle.">Delicate lines</li><li title="Solid black ink and strong shapes.">Bold black</li><li title="Soft shading in black and grey, no color.">Black and grey shading</li><li title="Bold outlines, bright colors: roses, swallows, daggers.">Classic old school</li><li title="Old school with more detail, depth and color.">Modern old school</li><li title="Realistic portraits, animals and objects.">Looks like a photo</li><li title="Looks like a drawing or a storybook picture.">Drawn, like an illustration</li><li title="Koi, dragons, waves and flowers in the Japanese tradition.">Japanese style</li><li title="Florals, leaves and botanical designs.">Flowers and plants</li><li title="Turns an old tattoo into something new.">Covers old tattoos</li></ul>
           
           
-          <div class="fdays">
-            <h3>Upcoming flash days</h3>
-            <p class="fday" data-end="2026-12-11"><span class="when">Fri Dec 11</span>: Studio Ghibli &amp; Cottagecore Flash Day. Walk in flash day with pre drawn flash made just for the event: cozy, whimsical fantasy and nature inspired designs. 12pm to 10pm.. Walk in on the day.<br>
-              <a href="https://www.blackmagicktattoos.com/#events" rel="noopener" target="_blank">See their post</a></p>
-            
-          </div>
+          
           <div class="links">
             <a class="btn solid" href="https://www.instagram.com/blackmagicktattoos/" rel="noopener" target="_blank">See their work</a>
             
@@ -632,7 +617,7 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
-const SHOPS = [{"slug": "cora-mylene-tattoos-austin", "shop_name": "Cora Mylene Tattoos", "city": "Austin", "state": "TX", "lat": 30.2672, "lng": -97.7431, "region": "TX", "fd": []}, {"slug": "patchwork-tattoo-austin", "shop_name": "Patchwork Tattoo", "city": "Austin", "state": "TX", "lat": 30.2805, "lng": -97.742, "region": "TX", "fd": []}, {"slug": "too-bad-tattoo-studio-austin", "shop_name": "Too Bad Tattoo Studio", "city": "Austin", "state": "TX", "lat": 30.265, "lng": -97.733, "region": "TX", "fd": []}, {"slug": "mother-s-house-dallas", "shop_name": "Mother's House", "city": "Dallas", "state": "TX", "lat": 32.8065, "lng": -96.8115, "region": "TX", "fd": []}, {"slug": "trilogy-tattoo-denton", "shop_name": "Trilogy Tattoo", "city": "Denton", "state": "TX", "lat": 33.2075, "lng": -97.132, "region": "TX", "fd": []}, {"slug": "lilac-tattoo-studio-fort-worth", "shop_name": "Lilac Tattoo Studio", "city": "Fort Worth", "state": "TX", "lat": 32.8668, "lng": -97.286, "region": "TX", "fd": []}, {"slug": "black-magick-tattoos-san-antonio", "shop_name": "Black Magick Tattoos", "city": "San Antonio", "state": "TX", "lat": 29.518, "lng": -98.359, "region": "TX", "fd": [["2026-12-11", "2026-12-11"]]}, {"slug": "wizardry-ink-san-antonio", "shop_name": "Wizardry Ink", "city": "San Antonio", "state": "TX", "lat": 29.509, "lng": -98.392, "region": "TX", "fd": []}];
+const SHOPS = [{"slug": "cora-mylene-tattoos-austin", "shop_name": "Cora Mylene Tattoos", "city": "Austin", "state": "TX", "lat": 30.2672, "lng": -97.7431, "region": "TX", "fd": []}, {"slug": "patchwork-tattoo-austin", "shop_name": "Patchwork Tattoo", "city": "Austin", "state": "TX", "lat": 30.2805, "lng": -97.742, "region": "TX", "fd": []}, {"slug": "too-bad-tattoo-studio-austin", "shop_name": "Too Bad Tattoo Studio", "city": "Austin", "state": "TX", "lat": 30.265, "lng": -97.733, "region": "TX", "fd": []}, {"slug": "mother-s-house-dallas", "shop_name": "Mother's House", "city": "Dallas", "state": "TX", "lat": 32.8065, "lng": -96.8115, "region": "TX", "fd": []}, {"slug": "trilogy-tattoo-denton", "shop_name": "Trilogy Tattoo", "city": "Denton", "state": "TX", "lat": 33.2075, "lng": -97.132, "region": "TX", "fd": []}, {"slug": "lilac-tattoo-studio-fort-worth", "shop_name": "Lilac Tattoo Studio", "city": "Fort Worth", "state": "TX", "lat": 32.8668, "lng": -97.286, "region": "TX", "fd": []}, {"slug": "black-magick-tattoos-san-antonio", "shop_name": "Black Magick Tattoos", "city": "San Antonio", "state": "TX", "lat": 29.518, "lng": -98.359, "region": "TX", "fd": []}, {"slug": "wizardry-ink-san-antonio", "shop_name": "Wizardry Ink", "city": "San Antonio", "state": "TX", "lat": 29.509, "lng": -98.392, "region": "TX", "fd": []}];
 const DONE = {
   claim: ["Claim sent", "Thank you! Look out for a message to the shop's Instagram or an email from Jess to confirm it's you. Then she'll send your InINK link."],
   fix: ["Fix sent", "Thank you! Once we've confirmed it's you, we'll make the change."],
@@ -855,6 +840,42 @@ dlg.querySelectorAll('form').forEach(f => f.addEventListener('submit', async e =
     btn.disabled = false;
   }
 }));
+</script>
+<div class="lf" id="lf" hidden role="dialog" aria-modal="true" aria-labelledby="lf-title">
+  <div class="lf-box">
+    <div class="lf-top"><b id="lf-title"></b><button type="button" class="lf-x" id="lf-x" aria-label="Close">&times;</button></div>
+    <div class="lf-tabs" id="lf-tabs"><button type="button" data-tab="flash">Book flash</button><button type="button" data-tab="request">Custom request</button></div>
+    <iframe class="lf-frame" id="lf-frame" title="Booking" allow="payment"></iframe>
+    <div class="lf-foot"><span>Secure booking by InINK</span><a id="lf-open" href="#" target="_blank" rel="noopener">Open in a new tab</a></div>
+  </div>
+</div>
+<script>
+// Booking pop-up (like a tour site's "Book now" window). The buttons are plain links, so
+// with no JavaScript they still open the booking page in a new tab.
+(function(){
+var lf=document.getElementById('lf'),fr=document.getElementById('lf-frame'),open=document.getElementById('lf-open'),tabs=document.getElementById('lf-tabs'),shop=null,last=null;
+var page='wii'+location.pathname.replace(/\.html$/,'').replace(/\/$/,'/home');
+function tag(u,inFrame){ try{ var x=new URL(u); x.searchParams.set('src','wii'); x.searchParams.set('ref',page); if(inFrame) x.searchParams.set('embed','1'); return x.href; }catch(e){ return u; } }
+function show(form){
+  var u=shop.getAttribute('data-popup-'+form); if(!u) return;
+  open.href=tag(u,false); fr.src=tag(u,true);
+  tabs.querySelectorAll('[data-tab]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-tab')===form)); });
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-book]'); if(!b) return;
+  var li=b.closest('[data-popup-flash]'); if(!li) return;
+  if(e.metaKey||e.ctrlKey||e.shiftKey) return;
+  e.preventDefault(); shop=li; last=b;
+  document.getElementById('lf-title').textContent=li.getAttribute('data-shop');
+  tabs.hidden=!li.getAttribute('data-popup-request');
+  lf.hidden=false; document.body.style.overflow='hidden';
+  show(b.getAttribute('data-book')); document.getElementById('lf-x').focus();
+  try{ navigator.sendBeacon && window.WII_TRACK && navigator.sendBeacon(window.WII_TRACK, JSON.stringify({shop:li.id,form:b.getAttribute('data-book'),page:page})); }catch(_){}
+});
+lf.addEventListener('click',function(e){ var t=e.target.closest('[data-tab]'); if(t){ show(t.getAttribute('data-tab')); return; } if(e.target===lf||e.target.closest('#lf-x')) close(); });
+function close(){ lf.hidden=true; document.body.style.overflow=''; fr.src='about:blank'; if(last) last.focus(); }
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!lf.hidden) close(); });
+})();
 </script>
 </body>
 </html>

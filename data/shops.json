@@ -1000,7 +1000,12 @@
   "mom_owned": false,
   "mom_note": "",
   "claimed": false,
-  "flash_days": []
+  "flash_days": [],
+  "popup": {
+   "on": false,
+   "flash": "https://ininktattoobooking.com/thedarlingapril/flash",
+   "request": "https://ininktattoobooking.com/thedarlingapril/request"
+  }
  },
  {
   "name": "INKremental Tattoo Studio",
@@ -5585,7 +5590,12 @@
   "mom_owned": false,
   "mom_note": "",
   "claimed": false,
-  "flash_days": []
+  "flash_days": [],
+  "popup": {
+   "on": false,
+   "flash": "https://ininktattoobooking.com/snakeystef_tattoo/flash",
+   "request": "https://ininktattoobooking.com/snakeystef_tattoo/request"
+  }
  },
  {
   "name": "Medusa's Tears Tattoo Studio",
