@@ -745,7 +745,7 @@ dlg.querySelectorAll('form').forEach(f => f.addEventListener('submit', async e =
 (function(){
 var lf=document.getElementById('lf'),fr=document.getElementById('lf-frame'),open=document.getElementById('lf-open'),tabs=document.getElementById('lf-tabs'),shop=null,last=null;
 var page='wii'+location.pathname.replace(/\.html$/,'').replace(/\/$/,'/home');
-function tag(u,inFrame){ try{ var x=new URL(u); if(x.protocol!=='https:'||!/(^|\.)ininktattoobooking\.com$/.test(x.hostname)) return 'about:blank'; x.searchParams.set('src','wii'); x.searchParams.set('ref',page); if(inFrame) x.searchParams.set('embed','1'); return x.href; }catch(e){ return u; } }
+function tag(u,inFrame){ try{ var x=new URL(u); if(x.protocol!=='https:'||!/(^|\.)(ininktattoobooking\.com|inink\.app)$/.test(x.hostname)) return 'about:blank'; x.searchParams.set('src','wii'); x.searchParams.set('ref',page); if(inFrame) x.searchParams.set('embed','1'); return x.href; }catch(e){ return 'about:blank'; } }
 function show(form){
   var u=shop.getAttribute('data-popup-'+form); if(!u) return;
   open.href=tag(u,false); fr.src=tag(u,true);
