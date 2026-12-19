@@ -5921,7 +5921,7 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
   </section>
 
   <footer>
-    <p>Women in INK is made by InINK, a flash booking site run by Jess and April, a working tattoo artist in Conway, NH. No shop pays to be listed, and nobody ranks higher for using InINK.</p>
+    <p>Women in INK is made by InINK, a flash booking site run by Jess and April, a working tattoo artist in Conway, NH. No shop pays to be listed.</p>
     <p>Own a women owned shop? <button type="button" class="linklike" data-form="addlisting" style="all:unset;cursor:pointer;color:var(--purple);text-decoration:underline;text-underline-offset:3px">Add your listing</button>. Know one that should be here? <button type="button" class="linklike" data-form="suggest" style="all:unset;cursor:pointer;color:var(--purple);text-decoration:underline;text-underline-offset:3px">Suggest a shop</button>.</p>
     <p>Sharing Women in INK? Tag <a href="https://instagram.com/ladiesoftattooingworldwide" rel="noopener" target="_blank">@ladiesoftattooingworldwide</a> and <a href="https://instagram.com/misselviatattoo" rel="noopener" target="_blank">@misselviatattoo</a>.</p>
     <p><a href="/about.html">How listings work, privacy and terms</a> · <a href="/faq/">Questions</a> · <a href="/styles/">Tattoo styles in plain words</a></p>
@@ -6134,7 +6134,7 @@ function applyNear() {
     });
   }
   const list = document.getElementById('shops');
-  if (here) cards.sort((a, b) => distOf(a.dataset.slug) - distOf(b.dataset.slug)).forEach(c => list.appendChild(c));
+  if (here) cards.sort((a, b) => { const d = distOf(a.dataset.slug) - distOf(b.dataset.slug); return Math.abs(d) < 5 ? (b.dataset.inink - a.dataset.inink) || d : d; }).forEach(c => list.appendChild(c));
   applyFilters();
 }
 document.querySelectorAll('.near-btn').forEach(b => b.addEventListener('click', () => {

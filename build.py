@@ -192,7 +192,7 @@ def main():
         s["fd"] = prep_flash_days(s, TODAY)
         s["country"] = "UK" if s["state"] in UK_CODES else "US"
         s["place_region"] = dict(STATES).get(s["state"], s["state"]) if s["country"] == "UK" else s["state"]
-    shops.sort(key=lambda s: (s["state"], s["city"], s["shop_name"].lower()))
+    shops.sort(key=lambda s: (s["state"], s["city"], not s["inink_url"], s["shop_name"].lower()))
     all_shops = shops
 
     def addr(s):

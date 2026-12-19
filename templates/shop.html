@@ -12,7 +12,7 @@
 {% for line in p.bio %}<p>{{ line }}</p>{% endfor %}
 <h2>Flash you can book</h2>
 <p>Prices on InINK start from ${{ p.from_price }}, booking fee included. Tap a piece to book it.</p>
-<ul class="flash">{% for id, name in p.flash %}<li><a href="{{ p.book_url }}" rel="noopener" target="_blank"><img src="{{ flash_base }}{{ id }}.jpg" alt="{{ name }}, flash by {{ p.artist.split(' ')[0] }}" loading="lazy" width="300" height="300">{{ name }}</a></li>{% endfor %}</ul>
+<ul class="flash">{% for id, name, did in p.flash %}<li><a href="{{ p.book_url }}/{{ did }}/preview" rel="noopener" target="_blank"><img src="{{ flash_base }}{{ id }}.jpg" alt="{{ name }}, flash by {{ p.artist.split(' ')[0] }}" loading="lazy" width="300" height="300">{{ name }}</a></li>{% endfor %}</ul>
 {% if p.qa %}<h2>Q&amp;A with {{ p.artist.split(' ')[0] }}</h2><dl class="qa">{% for q, a in p.qa %}<dt>{{ q }}</dt><dd>{{ a }}</dd>{% endfor %}</dl>{% endif %}
 {% else %}
 <h2>About</h2>

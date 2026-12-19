@@ -1,12 +1,16 @@
 {
-  "_note": "Fuller profiles for shops that book on InINK. Real facts only, each with its source. approved_by_artist must be true before a profile is treated as final.",
+  "_note": "Fuller profiles for shops that book on InINK. Real facts only, each with its source. approved_by_artist must be true before a profile is treated as final. flash entries are [image id, name, InINK design id]; each links to <book_url>/<design id>/preview. Picks lead with searched themes (flowers, small, animals), Dec 19 2026.",
   "the-darling-grey-north-conway": {
     "approved_by_artist": false,
     "artist": "April",
     "handle": "thedarlingapril",
     "role": "tattoo artist at The Darling Grey Tattoo",
     "street": "48 Kearsarge Road",
-    "styles": ["Black and grey", "Illustrative", "Fine line"],
+    "styles": [
+      "Black and grey",
+      "Illustrative",
+      "Fine line"
+    ],
     "bio": [
       "April is a tattoo artist at The Darling Grey Tattoo, 48 Kearsarge Road, North Conway, New Hampshire.",
       "In her own words, she is a black and grey illustrative tattoo artist with an appreciation for fine and bold line work, as well as American Traditional inspired pieces.",
@@ -16,21 +20,67 @@
     "from_price": 85,
     "book_url": "https://www.ininktattoobooking.com/artist/thedarlingapril/flash",
     "flash": [
-      ["1535ba45-3f90-43cf-8719-7ee1959d71c8", "Ornamental Heart"],
-      ["dd8f95c7-e0e0-42c0-bf5a-b4771ed113c6", "Ornamental Flower"],
-      ["76536e2a-997a-4741-8b6b-f234ca6b9bba", "Lotus Flame"],
-      ["ac8f58a0-c576-4fa0-b27b-4b3211a2a9fa", "Curled Lotus"],
-      ["e032f8c6-8c5c-4fe4-b9d2-e6da3ab9440d", "Petal Point"],
-      ["4dfff44c-d60f-4fcd-95dc-87f3edc0218e", "Crescent Charm"],
-      ["276663f8-8eee-4cb0-9ede-50706018308e", "Lace Spine"],
-      ["4bf2e695-a588-4708-b6ca-de1c8d09d249", "Petal Cascade"]
+      [
+        "dd8f95c7-e0e0-42c0-bf5a-b4771ed113c6",
+        "Ornamental Flower",
+        "bcf10a92-1faf-4cd3-ab33-5f75026a93f3"
+      ],
+      [
+        "76536e2a-997a-4741-8b6b-f234ca6b9bba",
+        "Lotus Flame",
+        "518c60d1-c9d9-40e1-8e51-f1fd7845c1a9"
+      ],
+      [
+        "4bf2e695-a588-4708-b6ca-de1c8d09d249",
+        "Petal Cascade",
+        "9c8b7886-5a06-48f4-8b71-782833fc57ac"
+      ],
+      [
+        "b8322b18-704e-415a-809f-0634d4a1fe7c",
+        "Decorative Bloom",
+        "a47c9fcb-1ec5-4a6a-b425-b9ea2413bbb8"
+      ],
+      [
+        "4420aa19-6266-42b2-a06b-b66f8b496044",
+        "Sacred Heart",
+        "73e52f27-df78-4907-ba21-142f7b7039a9"
+      ],
+      [
+        "1535ba45-3f90-43cf-8719-7ee1959d71c8",
+        "Ornamental Heart",
+        "48785720-4b80-4629-9e08-bf35e9bddab4"
+      ],
+      [
+        "c1ca1ed8-68cc-4c95-912a-5279eff6d31d",
+        "Vintage Cat",
+        "d8532ad2-4a37-4bb4-b9dd-e3ddc00ab3aa"
+      ],
+      [
+        "7f0be37a-3a14-46d8-a606-32e9783e3bee",
+        "Moon Mandala",
+        "b469cca5-6321-4f2b-ab88-df67b808294b"
+      ]
     ],
     "qa": [
-      ["What do you tattoo?", "Black and grey illustrative tattoos, with an appreciation for fine and bold line work, as well as American Traditional inspired pieces."],
-      ["Why did you start InINK?", "I needed something to make this process easier. Whatever it was, it needed to streamline the booking process and make it easier and less time consuming for the artist and the client."],
-      ["How do I book?", "Pick a flash piece on my InINK page, choose a size and a time, and pay the deposit there. No DMs needed."]
+      [
+        "What do you tattoo?",
+        "Black and grey illustrative tattoos, with an appreciation for fine and bold line work, as well as American Traditional inspired pieces."
+      ],
+      [
+        "Why did you start InINK?",
+        "I needed something to make this process easier. Whatever it was, it needed to streamline the booking process and make it easier and less time consuming for the artist and the client."
+      ],
+      [
+        "How do I book?",
+        "Pick a flash piece on my InINK page, choose a size and a time, and pay the deposit there. No DMs needed."
+      ]
     ],
-    "links": [["Instagram", "https://www.instagram.com/thedarlingapril/"]],
+    "links": [
+      [
+        "Instagram",
+        "https://www.instagram.com/thedarlingapril/"
+      ]
+    ],
     "sources": "InINK studio page bio and address, InINK flash page prices (Dec 18, 2026), approved quote in InINK_Artist_Quotes.md (Nov 10, 2026)"
   },
   "mystic-cobra-tattoo-san-luis-obispo": {
@@ -39,7 +89,13 @@
     "handle": "snakeystef_tattoo",
     "role": "owner and tattoo artist",
     "street": "1075 Court Street",
-    "styles": ["Black and grey", "Traditional", "Neo traditional", "Cover ups", "Fine line"],
+    "styles": [
+      "Black and grey",
+      "Traditional",
+      "Neo traditional",
+      "Cover ups",
+      "Fine line"
+    ],
     "bio": [
       "Stef Cootware owns Mystic Cobra Tattoo at 1075 Court Street in downtown San Luis Obispo, California.",
       "She has been tattooing for 22 years and specializes in black and grey animals and traditional styles.",
@@ -48,22 +104,75 @@
     "from_price": 106,
     "book_url": "https://www.ininktattoobooking.com/artist/snakeystef_tattoo/flash",
     "flash": [
-      ["98e73ab9-fdf9-48ec-af98-618e503bd64c", "Bear Spirit"],
-      ["61dc830f-c9e8-4466-8b86-4727dbc8545f", "If it fits, it sits: cat"],
-      ["3e0c6569-588c-42ca-bdb9-7376f204a1d8", "Rabbit"],
-      ["a4761dfc-e57e-4577-86b3-3c9523827db0", "Masks"],
-      ["b6771629-820f-4671-b885-e666b94be4f5", "Caterpillar"],
-      ["6b4a003d-f632-41be-b4fa-fefc55d9938f", "Heart flower"],
-      ["a2fe980c-4663-400e-9f47-3e1e7bcd7887", "Sunny cloud"],
-      ["dd4a4b02-d7f8-48df-b838-928687b20e25", "Grapes"]
+      [
+        "98e73ab9-fdf9-48ec-af98-618e503bd64c",
+        "Bear Spirit",
+        "05a772d2-1431-452e-bb6b-9a30a98286fe"
+      ],
+      [
+        "5e25dc94-343a-48ac-aa9f-cace54fa3af5",
+        "Strawberry Flower",
+        "9a2669b2-90d1-4697-9753-16c0e90f3191"
+      ],
+      [
+        "df7e5d95-10f7-48ea-9159-5df3d1f81c83",
+        "Bouquet",
+        "5927f580-f7c0-445f-bf0f-a4fd01b9a6ba"
+      ],
+      [
+        "cc695e5e-03ac-4ca7-a9e2-5c0c5358e069",
+        "Rose",
+        "99d16954-8ecd-4025-b70a-e778eab8e1b5"
+      ],
+      [
+        "d902004e-5ad1-4694-a5b7-e6f748f4e2b2",
+        "Frog",
+        "bf475160-d238-4206-8c22-d5e3b45f6197"
+      ],
+      [
+        "3e0c6569-588c-42ca-bdb9-7376f204a1d8",
+        "Rabbit",
+        "3aa85faf-27fd-4ab7-8c90-976e6ce1fd58"
+      ],
+      [
+        "fb65f426-77c1-4ea5-a712-1d7dfcf460a3",
+        "Snail",
+        "2336bf92-73ad-48cd-b53e-6b1e5432c014"
+      ],
+      [
+        "27a423dd-2cd6-49a2-bbe6-41fb76486cda",
+        "Peace Flower",
+        "4fde2b2b-3021-44aa-97d2-37d41ce05fc5"
+      ]
     ],
     "qa": [
-      ["What do you love to tattoo?", "Black and grey animals and traditional styles. I love helping clients create tattoos they are excited about at a budget that works for them."],
-      ["Are consultations free?", "Yes. Consults are free and take 15 to 30 minutes."],
-      ["Is there a deposit?", "Yes, $100 to book, or $200 for a large drawing. It comes off your total when the tattoo is done."],
-      ["Do you do cover ups?", "Yes. Bring a photo of the old tattoo to a free consult."]
+      [
+        "What do you love to tattoo?",
+        "Black and grey animals and traditional styles. I love helping clients create tattoos they are excited about at a budget that works for them."
+      ],
+      [
+        "Are consultations free?",
+        "Yes. Consults are free and take 15 to 30 minutes."
+      ],
+      [
+        "Is there a deposit?",
+        "Yes, $100 to book, or $200 for a large drawing. It comes off your total when the tattoo is done."
+      ],
+      [
+        "Do you do cover ups?",
+        "Yes. Bring a photo of the old tattoo to a free consult."
+      ]
     ],
-    "links": [["Instagram", "https://www.instagram.com/snakeystef_tattoo/"], ["Her website", "https://mysticcobra.tattoo/"]],
+    "links": [
+      [
+        "Instagram",
+        "https://www.instagram.com/snakeystef_tattoo/"
+      ],
+      [
+        "Her website",
+        "https://mysticcobra.tattoo/"
+      ]
+    ],
     "own_site_when_launched": "https://mystic-cobra-tattoo.netlify.app",
     "sources": "Her CO:CREATE profile text and InINK bio (via /mnt/project-files/artist-sites), InINK flash page prices (Dec 18, 2026)"
   }

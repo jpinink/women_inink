@@ -1,9 +1,9 @@
 # Women in INK
 
-> A free map of women owned tattoo shops in the US and the UK, made by InINK. 215 US shops in 22 states and 163 towns as of December 18, 2026.
+> A free map of women owned tattoo shops in the US and the UK, made by InINK. 215 US shops in 22 states and 163 towns as of December 19, 2026.
 
 - Every shop is women owned, and each listing links to where the shop says so itself (its website, an interview or its listing page).
-- Shops are added for free. No shop pays to be listed, and nobody ranks higher for using InINK.
+- Shops are added for free. No shop pays to be listed.
 - Shops that take bookings on InINK show a Books online badge and a Book button.
 - Shop owners can claim, fix or remove their listing. Details: https://womeninink.com/about.html
 

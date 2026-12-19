@@ -1,9 +1,8 @@
 """Search pages for Women in INK: city, shop, style, FAQ, llms.txt.
 
 Called from build.py after the shops are prepared. Real counts only: every number on a page
-is counted from data/shops.json at build time. List order is the same fair order as the map
-(state, town, shop name). Shops that book on InINK get a badge and a Book button, never a
-higher spot.
+is counted from data/shops.json at build time. List order matches the map (state, town, then InINK shops first, then shop name).
+Jess chose this Dec 19, 2026. InINK shops also get a badge and a Book button.
 """
 import json, re, collections, datetime
 from markupsafe import Markup
@@ -58,8 +57,7 @@ FAQ = [
      "A shop owned by a woman. We only list a shop when the shop says so itself, on its own website, in an interview, "
      "or on its own listing page, and each listing links to where we found it."),
     ("How do shops get on Women in INK?",
-     "We find women owned shops from what they say about themselves and add them for free. No shop pays to be listed, "
-     "and nobody ranks higher for using InINK. Shop owners can claim, fix or remove their listing at any time."),
+     "We find women owned shops from what they say about themselves and add them for free. No shop pays to be listed. Shop owners can claim, fix or remove their listing at any time."),
     ("I don't know the name of the style I want. Where do I start?",
      "Start with how you want it to look. Thin and delicate is usually called fine line. Bold outlines with a few bright "
      "colors is traditional. Soft shading with no color is black and grey. Our tattoo styles page shows each style in plain words."),
@@ -303,7 +301,7 @@ def build(env, out, shops, states, base_css, J, booking_text, today):
         f"{len(us)} US shops in {n_states} states and {len(by_city)} towns as of {today.strftime('%B %-d, %Y')}.",
         "",
         "- Every shop is women owned, and each listing links to where the shop says so itself (its website, an interview or its listing page).",
-        "- Shops are added for free. No shop pays to be listed, and nobody ranks higher for using InINK.",
+        "- Shops are added for free. No shop pays to be listed.",
         "- Shops that take bookings on InINK show a Books online badge and a Book button.",
         "- Shop owners can claim, fix or remove their listing. Details: https://womeninink.com/about.html",
         "",
