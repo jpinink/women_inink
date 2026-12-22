@@ -87,6 +87,16 @@ h1 { font-size: clamp(34px, 9vw, 54px); max-width: none; }
   </fieldset>
 
   <fieldset>
+    <legend>Good to know for clients</legend>
+    <p class="hint">All optional. Anything you add here shows on your listing.</p>
+    {% for t in join.work %}
+    <label class="tick"><input type="checkbox" id="j-{{ t.name }}" name="{{ t.name }}" value="yes"><span>{{ t.label }}</span></label>
+    {% endfor %}
+    <label class="f" for="j-languages">Languages you speak <span class="opt">(optional)</span></label>
+    <input id="j-languages" name="languages" placeholder="English, Spanish...">
+  </fieldset>
+
+  <fieldset>
     <legend>Ready?</legend>
     <label class="tick"><input type="checkbox" id="j-listed" name="listed" value="yes" required><span>{{ join.agree }}</span></label>
     <p class="hint">Change your mind anytime: email <a href="mailto:jess@ininktattoobooking.com">jess@ininktattoobooking.com</a> and we'll change or delete it. <a href="/about.html#artists">How we use this</a></p>

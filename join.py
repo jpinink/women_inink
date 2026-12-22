@@ -11,7 +11,19 @@ WHO = "women and LGBTQ+ tattoo artists" if INCLUDE_LGBTQ else "women who tattoo"
 ABOUT = [{"name": "woman", "label": "I'm a woman"}]
 if INCLUDE_LGBTQ:
     ABOUT.append({"name": "lgbtq", "label": "I'm LGBTQ+"})
-ABOUT.append({"name": "mom", "label": "I'm a mom in tattooing"})
+ABOUT += [
+    {"name": "mom", "label": "I'm a mom in tattooing"},
+    {"name": "artist_of_color", "label": "I'm an artist of color"},
+    {"name": "shop_owner", "label": "I own my shop or studio"},
+    {"name": "apprentice", "label": "I'm an apprentice"},
+    {"name": "travels", "label": "I travel or do guest spots"},
+]
+# about their work, not who they are: these show on the listing, and the form says so
+WORK = [
+    {"name": "dark_skin", "label": "Experienced with dark skin tones"},
+    {"name": "scar_mastectomy", "label": "Scar or mastectomy tattoos"},
+    {"name": "quiet_space", "label": "Private or quiet space"},
+]
 
 JOIN = {
     "who": WHO,
@@ -23,6 +35,7 @@ JOIN = {
     "agree": ("I'm a woman, LGBTQ+ or both, I tattoo, and I'd like to be listed." if INCLUDE_LGBTQ
               else "I'm a woman who tattoos and I'd like to be listed."),
     "about": ABOUT,
+    "work": WORK,
 }
 
 TOP_COUNTRIES = ["United States", "United Kingdom", "Canada", "Australia", "Ireland"]
