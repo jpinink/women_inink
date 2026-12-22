@@ -22,7 +22,8 @@ h1 { font-size: clamp(34px, 9vw, 54px); max-width: none; }
 .chips input:focus-visible + span { outline: 2px solid var(--purple); outline-offset: 2px; }
 .tick { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; cursor: pointer; }
 .tick input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--purple); }
-.tick.show { margin-left: 34px; padding-top: 0; font-size: 15px; }
+.join input[type=file] { padding: 9px; }
+.thumb { display: block; width: 160px; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--purple); border-radius: 4px; margin: 12px 0 4px; }
 .send { font: inherit; font-size: 17px; font-weight: 600; width: 100%; min-height: 52px; margin-top: 18px; border: 0; border-radius: 4px; background: var(--purple); color: var(--paper); cursor: pointer; }
 .send:disabled { opacity: .6; cursor: default; }
 .err { color: #9B1C31; font-weight: 600; margin: 12px 0 0; }
@@ -38,7 +39,7 @@ h1 { font-size: clamp(34px, 9vw, 54px); max-width: none; }
 <p class="lede">{{ join.lede }}</p>
 <p class="sub">{% if join.list_live %}It's free. We'll email you when you're on <a href="/artists/">the list</a>.{% else %}It's free. The list isn't live yet, and we'll email you when it is.{% endif %}</p>
 
-<form name="artist" id="join" class="join" method="POST" data-netlify="true" netlify-honeypot="company">
+<form name="artist" id="join" class="join" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company">
   <input type="hidden" name="form-name" value="artist">
   <input type="hidden" name="shop" value="artist signup">
   <input type="hidden" name="styles" id="j-styles">
@@ -78,12 +79,23 @@ h1 { font-size: clamp(34px, 9vw, 54px); max-width: none; }
   </fieldset>
 
   <fieldset>
-    <legend>About you</legend>
-    <p class="hint">All optional. Anything you tick stays between us unless you also choose to show it.</p>
-    {% for t in join.about %}
-    <label class="tick"><input type="checkbox" id="j-{{ t.name }}" name="{{ t.name }}" value="yes" data-reveals="j-{{ t.name }}-show"><span>{{ t.label }}</span></label>
-    <label class="tick show" hidden><input type="checkbox" id="j-{{ t.name }}-show" name="show_{{ t.name }}" value="yes"><span>Show this on my listing</span></label>
+    <legend>Show us your work</legend>
+    <label class="f" for="j-photo">One photo of a tattoo you did <span class="opt">(optional)</span></label>
+    <input id="j-photo" name="photo" type="file" accept="image/*">
+    <p class="hint">Clients pick by the art, so your favorite piece is perfect.</p>
+    <img id="j-thumb" class="thumb" alt="The photo you picked" hidden>
+    <p class="err" id="j-photo-err" role="alert" hidden>We couldn't open that photo. Try a JPG, or a screenshot of it.</p>
+    <label class="tick" id="j-photo-ok-row" hidden><input type="checkbox" id="j-photo-ok" name="photo_ok" value="yes"><span>I did this tattoo, the client is OK with it being shared, and you can show it on my listing.</span></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Show on my listing</legend>
+    <p class="hint">All optional. Only tick what you want everyone to see.</p>
+    {% for t in join.show %}
+    <label class="tick"><input type="checkbox" id="j-{{ t.name }}" name="show_{{ t.name }}" value="yes"><span>{{ t.label }}</span></label>
     {% endfor %}
+    <label class="f" for="j-pronouns">Pronouns <span class="opt">(optional)</span></label>
+    <input id="j-pronouns" name="pronouns" placeholder="she/her, they/them..." maxlength="40" autocapitalize="none">
   </fieldset>
 
   <fieldset>
@@ -115,26 +127,51 @@ h1 { font-size: clamp(34px, 9vw, 54px); max-width: none; }
 <script>
 {
   const form = document.getElementById('join'), err = document.getElementById('j-err'), joined = document.getElementById('joined');
-  // the "show it" choice only appears, and only counts, while its own box is ticked
-  const sync = box => {
-    const show = document.getElementById(box.dataset.reveals);
-    show.closest('label').hidden = !box.checked;
-    if (!box.checked) show.checked = false;
+  // photos are shrunk on the phone first: faster to send, under the upload limit, and it drops the photo's location
+  const pick = document.getElementById('j-photo'), thumb = document.getElementById('j-thumb'), perr = document.getElementById('j-photo-err');
+  const okRow = document.getElementById('j-photo-ok-row'), ok = document.getElementById('j-photo-ok');
+  let photo = null, ready = Promise.resolve();
+  const shrink = async file => {
+    const url = URL.createObjectURL(file), img = new Image();
+    try {
+      img.src = url; await img.decode();
+      const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .85));
+      if (!blob) throw new Error('no photo');
+      return blob;
+    } finally { URL.revokeObjectURL(url); }
   };
-  const boxes = form.querySelectorAll('[data-reveals]');
-  boxes.forEach(b => { sync(b); b.addEventListener('change', () => sync(b)); });
+  const showPhoto = blob => {
+    photo = blob; okRow.hidden = !blob; ok.required = !!blob; if (!blob) ok.checked = false;
+    if (thumb.src) URL.revokeObjectURL(thumb.src);
+    thumb.hidden = !blob; if (blob) thumb.src = URL.createObjectURL(blob); else thumb.removeAttribute('src');
+  };
+  pick.addEventListener('change', () => {
+    const file = pick.files[0]; perr.hidden = true;
+    ready = (async () => {
+      if (!file) return showPhoto(null);
+      try { const b = await shrink(file); if (pick.files[0] === file) showPhoto(b); }
+      catch (x) { pick.value = ''; showPhoto(null); perr.hidden = false; }
+    })();
+  });
   form.addEventListener('submit', async e => {
     e.preventDefault();
     document.getElementById('j-styles').value = [...form.querySelectorAll('[data-style]:checked')].map(x => x.value).join(', ');
     const btn = form.querySelector('.send');
-    btn.disabled = true; err.hidden = true;
+    btn.disabled = true; btn.textContent = 'Sending...'; err.hidden = true;
     try {
-      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
+      await ready;
+      const data = new FormData(form);
+      data.delete('photo');
+      if (photo) data.append('photo', photo, 'tattoo.jpg');
+      const res = await fetch('/', { method: 'POST', body: data });
       if (!res.ok) throw new Error(res.status);
-      form.reset(); form.hidden = true; joined.hidden = false;
+      form.reset(); showPhoto(null); form.hidden = true; joined.hidden = false;
       joined.querySelector('h2').focus();
     } catch (x) { err.hidden = false; }
-    btn.disabled = false;
+    btn.disabled = false; btn.textContent = 'Sign me up';
   });
   document.getElementById('j-copy').addEventListener('click', async e => {
     const url = 'https://womeninink.com/join';

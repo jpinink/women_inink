@@ -10,17 +10,17 @@ LIST_LIVE = False
 
 WHO = "women and LGBTQ+ tattoo artists" if INCLUDE_LGBTQ else "women who tattoo"
 
-ABOUT = [{"name": "woman", "label": "I'm a woman"}]
+# Every tick is something the artist wants on their listing. Nothing private is asked for or kept.
+SHOW = [{"name": "woman", "label": "Woman"}]
 if INCLUDE_LGBTQ:
-    ABOUT.append({"name": "lgbtq", "label": "I'm LGBTQ+"})
-ABOUT += [
-    {"name": "mom", "label": "I'm a mom in tattooing"},
-    {"name": "artist_of_color", "label": "I'm an artist of color"},
+    SHOW.append({"name": "lgbtq", "label": "LGBTQ+"})
+SHOW += [
+    {"name": "artist_of_color", "label": "Artist of color"},
+    {"name": "mom", "label": "Mom in tattooing"},
     {"name": "shop_owner", "label": "I own my shop or studio"},
-    {"name": "apprentice", "label": "I'm an apprentice"},
+    {"name": "apprentice", "label": "Apprentice"},
     {"name": "travels", "label": "I travel or do guest spots"},
 ]
-# about their work, not who they are: these show on the listing, and the form says so
 WORK = [
     {"name": "dark_skin", "label": "Experienced with dark skin tones"},
     {"name": "scar_mastectomy", "label": "Scar or mastectomy tattoos"},
@@ -40,7 +40,7 @@ JOIN = {
     "list_h1": "Women and LGBTQ+ tattoo artists" if INCLUDE_LGBTQ else "Women who tattoo",
     "list_title": ("Women and LGBTQ+ Tattoo Artists" if INCLUDE_LGBTQ else "Female Tattoo Artists") + " Near You | Women in INK",
     "list_lede": f"Find {WHO} by town, country and style. Every artist here signed up themselves.",
-    "about": ABOUT,
+    "show": SHOW,
     "work": WORK,
 }
 
