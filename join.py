@@ -5,6 +5,8 @@ artists get their own site). It changes the wording here, on the map pages and o
 Signups land in the Netlify form called "artist", the same one the old pop-up used.
 """
 INCLUDE_LGBTQ = True
+# True = the public list at /artists/ is built and linked, and the "not live yet" lines go away
+LIST_LIVE = False
 
 WHO = "women and LGBTQ+ tattoo artists" if INCLUDE_LGBTQ else "women who tattoo"
 
@@ -34,6 +36,10 @@ JOIN = {
     "desc": f"A free list of {WHO} everywhere, at any shop. Add your name, town, styles and Instagram.",
     "agree": ("I'm a woman, LGBTQ+ or both, I tattoo, and I'd like to be listed." if INCLUDE_LGBTQ
               else "I'm a woman who tattoos and I'd like to be listed."),
+    "list_live": LIST_LIVE,
+    "list_h1": "Women and LGBTQ+ tattoo artists" if INCLUDE_LGBTQ else "Women who tattoo",
+    "list_title": ("Women and LGBTQ+ Tattoo Artists" if INCLUDE_LGBTQ else "Female Tattoo Artists") + " Near You | Women in INK",
+    "list_lede": f"Find {WHO} by town, country and style. Every artist here signed up themselves.",
     "about": ABOUT,
     "work": WORK,
 }

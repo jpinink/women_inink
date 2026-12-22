@@ -7,6 +7,7 @@ The site at womeninink.com: a map of women owned tattoo shops (US and UK), made 
 - `build.py` reads that file and writes the finished site into `site/`.
 - `templates/` holds the page templates and styles.
 - `join.py` holds the words and choices for the artist sign up page at `/join`. Set `INCLUDE_LGBTQ` to False to make it women only.
+- `artists.py` builds the artist list at `/artists` from `data/artists.json` once `LIST_LIVE` in `join.py` is True. Add signups with `tools/import_artists.py` (it keeps emails and private answers out of this public repo).
 - `site/` is what Netlify publishes (see `netlify.toml`). There is no build step on Netlify.
 
 ## Update the site

@@ -36,7 +36,7 @@ p, li { font-size: 16px; }
     <p>Listings use public business information only: the shop's name, town, Instagram, website and how they book. We don't copy or host anyone's tattoo photos. "See their work" always goes to the shop's own Instagram.</p>
 
     <h2 id="artists">Artist sign ups</h2>
-    <p>We're building a list of {{ join.who }}, at any shop, in any country. Artists <a href="/join/">sign up themselves</a>. We never add or label anyone on our own. The list isn't live yet.</p>
+    <p>We're building a list of {{ join.who }}, at any shop, in any country. Artists <a href="/join/">sign up themselves</a>. We never add or label anyone on our own. {% if join.list_live %}See <a href="/artists/">the list</a>.{% else %}The list isn't live yet.{% endif %}</p>
     <p><strong>What will show:</strong> your name, Instagram, town, country, shop and styles, plus anything you add under "Good to know for clients". <strong>What won't:</strong> your email.</p>
     <p><strong>What you tell us about yourself</strong> (everything under "About you" on the form{% if join.lgbtq %}, like being a woman or LGBTQ+{% endif %}) is optional. We only keep it because you ticked it, and it only shows on your listing if you also tick "Show this on my listing". To change it or delete everything you sent, email <a href="mailto:jess@ininktattoobooking.com">jess@ininktattoobooking.com</a>.</p>
 

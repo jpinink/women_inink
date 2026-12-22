@@ -291,8 +291,9 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   <section class="soon" id="women-who-tattoo" aria-labelledby="soon-title">
     <h2 id="soon-title">{{ 'Women and LGBTQ+ artists' if join.lgbtq else 'Women who tattoo' }}, at any shop</h2>
-    <p class="kick">Coming soon</p>
-    <p>Not every artist works at a women owned shop. We're building a list of {{ join.who }} everywhere, wherever they work. Sign up and we'll email you when it's live.</p>
+    {% if not join.list_live %}<p class="kick">Coming soon</p>{% endif %}
+    <p>Not every artist works at a women owned shop. {% if join.list_live %}Find {{ join.who }} wherever they work, or add yourself.{% else %}We're building a list of {{ join.who }} everywhere, wherever they work. Sign up and we'll email you when it's live.{% endif %}</p>
+    {% if join.list_live %}<a class="btn solid" href="/artists/">See the artists</a>{% endif %}
     <a class="btn solid" href="/join/">Sign up as an artist</a>
   </section>
 

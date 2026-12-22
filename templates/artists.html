@@ -1,0 +1,101 @@
+{% extends "_layout.html" %}
+{% block css %}
+main { max-width: none; }
+h1 { max-width: 16ch; font-size: clamp(34px, 7vw, 64px); }
+.lockup .name { white-space: nowrap; }
+@media (max-width: 600px) { .site-head nav { display: none; } }
+.find { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 20px 0 0; }
+.find input, .find select { width: 100%; font: inherit; font-size: 16px; min-height: 46px; padding: 9px 12px; border: 1px solid rgba(23,19,27,.42); border-radius: 4px; background: #fff; color: var(--ink); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.chips button { font: inherit; font-size: 15px; min-height: 40px; padding: 6px 14px; border: 1px solid rgba(23,19,27,.42); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+.chips button[aria-pressed="true"] { background: var(--purple); border-color: var(--purple); color: var(--paper); }
+.count { font-size: 15px; color: var(--soft); margin: 18px 0 0; }
+.count button { font: inherit; border: 0; background: none; padding: 6px; color: var(--purple); text-decoration: underline; cursor: pointer; }
+.area h2 { border-top: 1px solid var(--line); padding-top: 22px; margin: 26px 0 12px; font-size: 30px; line-height: 1.1; }
+.people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; }
+.person { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 6px; padding: 18px; background: #fff; }
+.person.inink { border-color: var(--purple); }
+.person img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--purple); border-radius: 4px; margin: 0 0 14px; }
+.person h3 { font-family: var(--serif); font-size: 25px; line-height: 1.1; color: var(--purple); margin: 0 0 4px; overflow-wrap: anywhere; }
+.person p { margin: 0 0 8px; }
+.person .where { font-size: 15px; color: var(--soft); }
+.person .does { font-weight: 600; font-size: 15px; }
+.person .more { font-size: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 2px 0 10px; }
+.tags li { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--rose); }
+.person .btns { margin-top: auto; padding-top: 6px; }
+.person .btn { padding: 10px 16px; }
+.add { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 24px; }
+.add h2 { margin-top: 0; }
+.add .btn { padding: 12px 20px; font-size: 16px; }
+[hidden] { display: none !important; }
+{% endblock %}
+{% block main %}
+<h1>{{ join.list_h1 }}</h1>
+<p class="lede">{{ join.list_lede }}</p>
+
+<div class="find">
+  <div><label class="vh" for="a-q">Search by name, town or shop</label><input id="a-q" type="search" placeholder="Name, town or shop" autocomplete="off"></div>
+  {% if countries|length > 1 %}<div><label class="vh" for="a-country">Country</label><select id="a-country"><option value="">Every country</option>{% for c in countries %}<option>{{ c }}</option>{% endfor %}</select></div>{% endif %}
+  <div><label class="vh" for="a-style">Style</label><select id="a-style"><option value="">Every style</option>{% for s in styles %}<option>{{ s }}</option>{% endfor %}</select></div>
+</div>
+{% if filters %}<div class="chips" role="group" aria-label="Show only">
+  {% for f in filters %}<button type="button" aria-pressed="false" data-filter="{{ f.name }}">{{ f.chip }}</button>{% endfor %}
+</div>{% endif %}
+<p class="count"><span id="a-count" role="status">{{ people|length }} {{ 'artist' if people|length == 1 else 'artists' }}</span> <button type="button" id="a-clear" hidden>Clear filters</button></p>
+
+{% for country, group in areas %}
+<section class="area">
+  <h2>{{ country }}</h2>
+  <ul class="people">
+  {% for p in group %}
+    <li class="person{% if p.inink_url %} inink{% endif %}" id="{{ p.instagram }}" data-country="{{ p.country }}" data-styles="{{ p.styles|join('|') }}" data-has="{{ p.has|join(' ') }}" data-text="{{ p.search }}">
+      {% if p.photo %}<img src="{{ p.photo }}" alt="Tattoo by {{ p.name }}" loading="lazy">{% endif %}
+      <h3>{{ p.name }}</h3>
+      <p class="where">{{ p.place }}{% if p.shop %}<br>{{ p.shop }}{% endif %}</p>
+      {% if p.styles %}<p class="does">{{ p.styles|join(', ') }}</p>{% endif %}
+      {% if p.tags %}<ul class="tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+      {% for t in p.notes %}<p class="more">{{ t }}</p>{% endfor %}
+      <div class="btns">{% if p.inink_url %}<a class="btn solid" href="{{ p.inink_url }}" rel="noopener" target="_blank">Book flash</a>{% endif %}<a class="btn" href="https://www.instagram.com/{{ p.instagram }}/" rel="noopener" target="_blank">See their work</a></div>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+<p id="a-none" hidden>No artists match that yet. Try fewer filters.</p>
+
+<section class="add">
+  <h2>Are you a tattoo artist?</h2>
+  <p>It's free, and you choose what shows.</p>
+  <p><a class="btn solid" href="/join/">Add yourself</a></p>
+  <p class="sub">Looking for a shop instead? See the <a href="/">map of women owned shops</a>. Need to change or remove your listing? <a href="/about.html#artists">Here's how</a>.</p>
+</section>
+<script>
+{
+  const $ = id => document.getElementById(id), q = $('a-q'), country = $('a-country'), style = $('a-style'), clear = $('a-clear');
+  const people = [...document.querySelectorAll('.person')], chips = [...document.querySelectorAll('[data-filter]')];
+  const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  people.forEach(p => { p.text = plain(p.dataset.text); });
+  const apply = () => {
+    const words = plain(q.value).split(/\s+/).filter(Boolean), on = chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.dataset.filter);
+    const land = country ? country.value : '';
+    let n = 0;
+    people.forEach(p => {
+      const has = p.dataset.has.split(' ');
+      const show = words.every(w => p.text.includes(w)) && (!land || p.dataset.country === land)
+        && (!style.value || p.dataset.styles.split('|').includes(style.value)) && on.every(f => has.includes(f));
+      p.hidden = !show; n += show;
+    });
+    document.querySelectorAll('.area').forEach(a => { a.hidden = !a.querySelector('.person:not([hidden])'); });
+    $('a-count').textContent = n + (n === 1 ? ' artist' : ' artists');
+    $('a-none').hidden = n > 0;
+    clear.hidden = !(words.length || land || style.value || on.length);
+  };
+  [q, country, style].forEach(el => el && el.addEventListener('input', apply));
+  chips.forEach(c => c.addEventListener('click', () => { c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); apply(); }));
+  clear.addEventListener('click', () => { q.value = ''; style.value = ''; if (country) country.value = ''; chips.forEach(c => c.setAttribute('aria-pressed', 'false')); apply(); q.focus(); });
+  apply();
+}
+</script>
+{% endblock %}

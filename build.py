@@ -304,6 +304,10 @@ def main():
         jsonld=J({"@context": "https://schema.org", "@graph": events})))
     (OUT / "join").mkdir(exist_ok=True)
     (OUT / "join" / "index.html").write_text(join.render(env, Markup(base_css), J, search_pages.SHARE_TAGS, SPECIALTIES))
+    if join.LIST_LIVE:
+        import artists
+        (OUT / "artists").mkdir(exist_ok=True)
+        (OUT / "artists" / "index.html").write_text(artists.render(env, Markup(base_css), J, search_pages.SHARE_TAGS, SPECIALTIES))
     # old US state addresses move to /tx/ style addresses
     moved = "".join(f"/tattoo/{slugify(n)}.html {state_path(n, c)} 301\n" for c, n in STATES if c not in UK_CODES)
     (OUT / "_redirects").write_text(
@@ -313,7 +317,7 @@ def main():
             "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot"]
     (OUT / "robots.txt").write_text("".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots)
                                     + "User-agent: *\nAllow: /\n\nSitemap: https://womeninink.com/sitemap.xml\n")
-    paths = [R["path"] for R, _ in pages] + ["/flash-days.html", "/about.html", "/inink.html", "/join/"] + extra_paths
+    paths = [R["path"] for R, _ in pages] + ["/flash-days.html", "/about.html", "/inink.html", "/join/"] + (["/artists/"] if join.LIST_LIVE else []) + extra_paths
     today = datetime.date.today().isoformat()
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

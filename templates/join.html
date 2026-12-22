@@ -36,7 +36,7 @@ h1 { font-size: clamp(34px, 9vw, 54px); max-width: none; }
 {% block main %}
 <h1>{{ join.h1 }}</h1>
 <p class="lede">{{ join.lede }}</p>
-<p class="sub">It's free. The list isn't live yet, and we'll email you when it is.</p>
+<p class="sub">{% if join.list_live %}It's free. We'll email you when you're on <a href="/artists/">the list</a>.{% else %}It's free. The list isn't live yet, and we'll email you when it is.{% endif %}</p>
 
 <form name="artist" id="join" class="join" method="POST" data-netlify="true" netlify-honeypot="company">
   <input type="hidden" name="form-name" value="artist">
@@ -108,7 +108,7 @@ h1 { font-size: clamp(34px, 9vw, 54px); max-width: none; }
 
 <section id="joined" hidden>
   <h2 tabindex="-1">You're signed up. Thank you!</h2>
-  <p>We'll email you when the list is live. Know another artist who should be on it? Send them this page.</p>
+  <p>We'll email you when {{ "you're on the list" if join.list_live else 'the list is live' }}. Know another artist who should be on it? Send them this page.</p>
   <button type="button" class="send" id="j-copy">Copy the link</button>
 </section>
 
