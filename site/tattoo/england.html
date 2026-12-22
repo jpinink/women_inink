@@ -918,10 +918,10 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 
   <section class="soon" id="women-who-tattoo" aria-labelledby="soon-title">
-    <h2 id="soon-title">Women who tattoo, at any shop</h2>
+    <h2 id="soon-title">Women and LGBTQ+ artists, at any shop</h2>
     <p class="kick">Coming soon</p>
-    <p>Not every woman who tattoos works at a women owned shop. We're adding a list of women tattooers wherever they work. Sign up and we'll let you know when it's live, and add you if you'd like to be on it.</p>
-    <button type="button" class="btn solid" data-form="artist">Sign up as a woman who tattoos</button>
+    <p>Not every artist works at a women owned shop. We're building a list of women and LGBTQ+ tattoo artists everywhere, wherever they work. Sign up and we'll email you when it's live.</p>
+    <a class="btn solid" href="/join/">Sign up as an artist</a>
   </section>
 
   <footer>
@@ -1011,21 +1011,6 @@ blockquote a.q:hover { text-decoration: underline; text-underline-offset: 3px; }
     <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="mom_owned" value="yes" style="width:auto;margin-top:4px"> I'm a mom in tattooing. Add a Mom owned badge.</label>
     <div class="row"><button type="button" class="btn" data-close>Cancel</button><button class="btn solid" type="submit">Send listing</button></div>
   </form>
-  <!-- women who tattoo signup -->
-  <form name="artist" method="POST" data-netlify="true" netlify-honeypot="company" data-kind="artist" hidden>
-    <input type="hidden" name="form-name" value="artist">
-    <input type="hidden" name="shop" value="artist signup">
-    <h3>Women who tattoo</h3>
-    <p>We're building a list of women tattooers at any shop. Sign up and we'll let you know when it's live.</p>
-    <p class="hp"><label>Leave this empty <input name="company"></label></p>
-    <label for="w-name">Your name</label><input id="w-name" name="name" required autocomplete="name">
-    <label for="w-ig">Your Instagram</label><input id="w-ig" name="instagram" required placeholder="@you">
-    <label for="w-shop">Where you tattoo (shop and town)</label><input id="w-shop" name="shop_and_town" required>
-    <label for="w-email">Email</label><input id="w-email" name="email" type="email" required autocomplete="email">
-    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="listed" value="yes" required style="width:auto;margin-top:4px"> I'm a woman who tattoos and I'd like to be listed when it's live.</label>
-    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="mom" value="yes" style="width:auto;margin-top:4px"> I'm a mom in tattooing.</label>
-    <div class="row"><button type="button" class="btn" data-close>Cancel</button><button class="btn solid" type="submit">Sign me up</button></div>
-  </form>
   <!-- suggest -->
   <form name="suggest" method="POST" data-netlify="true" netlify-honeypot="company" data-kind="suggest" hidden>
     <input type="hidden" name="form-name" value="suggest">
@@ -1053,7 +1038,6 @@ const DONE = {
   remove: ["Removal sent", "Thank you. Once we've confirmed it's the shop, your listing comes down."],
   addflash: ["Flash day sent", "Thank you! Once we've confirmed it's you, we'll add it to your listing."],
   addlisting: ["Listing sent", "Thank you! We'll check it and add it."],
-  artist: ["You're signed up", "Thank you! We'll let you know when the list of women who tattoo is live."],
   suggest: ["Suggestion sent", "Thank you! We'll check it and add the shop if they say they're women owned."]
 };
 const bySlug = Object.fromEntries(SHOPS.map(s => [s.slug, s]));

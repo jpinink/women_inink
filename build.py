@@ -226,6 +226,8 @@ def main():
     # "women owned tattoo shop in Maine" have a page about that place to land on
     # town, shop, style and FAQ pages (pages.py); also gives the state pages their answer line and links
     import pages as search_pages
+    import join
+    env.globals["join"] = join.JOIN
     extra_paths, state_extra = search_pages.build(env, OUT, all_shops, STATES, Markup(base_css), J, booking_text, TODAY)
     pages = []
     for R in REGIONS:
@@ -300,6 +302,8 @@ def main():
         base_css=Markup(base_css), upcoming=upcoming, week_count=len(week),
         updated=fmt_date(TODAY.isoformat()),
         jsonld=J({"@context": "https://schema.org", "@graph": events})))
+    (OUT / "join").mkdir(exist_ok=True)
+    (OUT / "join" / "index.html").write_text(join.render(env, Markup(base_css), J, search_pages.SHARE_TAGS, SPECIALTIES))
     # old US state addresses move to /tx/ style addresses
     moved = "".join(f"/tattoo/{slugify(n)}.html {state_path(n, c)} 301\n" for c, n in STATES if c not in UK_CODES)
     (OUT / "_redirects").write_text(
@@ -309,7 +313,7 @@ def main():
             "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot"]
     (OUT / "robots.txt").write_text("".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots)
                                     + "User-agent: *\nAllow: /\n\nSitemap: https://womeninink.com/sitemap.xml\n")
-    paths = [R["path"] for R, _ in pages] + ["/flash-days.html", "/about.html", "/inink.html"] + extra_paths
+    paths = [R["path"] for R, _ in pages] + ["/flash-days.html", "/about.html", "/inink.html", "/join/"] + extra_paths
     today = datetime.date.today().isoformat()
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
