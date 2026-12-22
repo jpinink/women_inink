@@ -19,6 +19,7 @@ h1 { max-width: 16ch; font-size: clamp(34px, 7vw, 64px); }
 .person img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--purple); border-radius: 4px; margin: 0 0 14px; }
 .person h3 { font-family: var(--serif); font-size: 25px; line-height: 1.1; color: var(--purple); margin: 0 0 4px; overflow-wrap: anywhere; }
 .person p { margin: 0 0 8px; }
+.person .pro { font-size: 14px; }
 .person .where { font-size: 15px; color: var(--soft); }
 .person .does { font-weight: 600; font-size: 15px; }
 .person .more { font-size: 14px; }
@@ -26,6 +27,9 @@ h1 { max-width: 16ch; font-size: clamp(34px, 7vw, 64px); }
 .tags li { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--rose); }
 .person .btns { margin-top: auto; padding-top: 6px; }
 .person .btn { padding: 10px 16px; }
+.person .report { font-size: 13px; margin: 6px 0 0; }
+.person .report a { display: inline-block; padding: 8px 0; color: var(--soft); }
+.vouch { font-size: 14px; color: var(--soft); border-top: 1px solid var(--line); margin-top: 32px; padding-top: 18px; max-width: 60ch; }
 .add { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 24px; }
 .add h2 { margin-top: 0; }
 .add .btn { padding: 12px 20px; font-size: 16px; }
@@ -37,11 +41,11 @@ h1 { max-width: 16ch; font-size: clamp(34px, 7vw, 64px); }
 
 <div class="find">
   <div><label class="vh" for="a-q">Search by name, town or shop</label><input id="a-q" type="search" placeholder="Name, town or shop" autocomplete="off"></div>
-  {% if countries|length > 1 %}<div><label class="vh" for="a-country">Country</label><select id="a-country"><option value="">Every country</option>{% for c in countries %}<option>{{ c }}</option>{% endfor %}</select></div>{% endif %}
-  <div><label class="vh" for="a-style">Style</label><select id="a-style"><option value="">Every style</option>{% for s in styles %}<option>{{ s }}</option>{% endfor %}</select></div>
+  {% if countries|length > 1 %}<div><label class="vh" for="a-country">Country</label><select id="a-country"><option value="">Every country</option>{% for c, n in countries.items() %}<option value="{{ c }}">{{ c }} ({{ n }})</option>{% endfor %}</select></div>{% endif %}
+  <div><label class="vh" for="a-style">Style</label><select id="a-style"><option value="">Every style</option>{% for s, n in styles %}<option value="{{ s }}">{{ s }} ({{ n }})</option>{% endfor %}</select></div>
 </div>
 {% if filters %}<div class="chips" role="group" aria-label="Show only">
-  {% for f in filters %}<button type="button" aria-pressed="false" data-filter="{{ f.name }}">{{ f.chip }}</button>{% endfor %}
+  {% for f in filters %}<button type="button" aria-pressed="false" data-filter="{{ f.name }}">{{ f.chip }} ({{ f.count }})</button>{% endfor %}
 </div>{% endif %}
 <p class="count"><span id="a-count" role="status">{{ people|length }} {{ 'artist' if people|length == 1 else 'artists' }}</span> <button type="button" id="a-clear" hidden>Clear filters</button></p>
 
@@ -53,17 +57,21 @@ h1 { max-width: 16ch; font-size: clamp(34px, 7vw, 64px); }
     <li class="person{% if p.inink_url %} inink{% endif %}" id="{{ p.instagram }}" data-country="{{ p.country }}" data-styles="{{ p.styles|join('|') }}" data-has="{{ p.has|join(' ') }}" data-text="{{ p.search }}">
       {% if p.photo %}<img src="{{ p.photo }}" alt="Tattoo by {{ p.name }}" loading="lazy">{% endif %}
       <h3>{{ p.name }}</h3>
+      {% if p.pronouns %}<p class="pro">{{ p.pronouns }}</p>{% endif %}
       <p class="where">{{ p.place }}{% if p.shop %}<br>{{ p.shop }}{% endif %}</p>
       {% if p.styles %}<p class="does">{{ p.styles|join(', ') }}</p>{% endif %}
       {% if p.tags %}<ul class="tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
       {% for t in p.notes %}<p class="more">{{ t }}</p>{% endfor %}
       <div class="btns">{% if p.inink_url %}<a class="btn solid" href="{{ p.inink_url }}" rel="noopener" target="_blank">Book flash</a>{% endif %}<a class="btn" href="https://www.instagram.com/{{ p.instagram }}/" rel="noopener" target="_blank">See their work</a></div>
+      <p class="report"><a href="mailto:jess@ininktattoobooking.com?subject={{ ('Problem with a listing: @' ~ p.instagram)|urlencode }}">Report a problem</a></p>
     </li>
   {% endfor %}
   </ul>
 </section>
 {% endfor %}
 <p id="a-none" hidden>No artists match that yet. Try fewer filters.</p>
+
+<p class="vouch">Artists sign up and describe themselves. We don't check or vouch for anyone's work, license or safety, so look at their work, ask questions and check their license before you book. If something looks wrong, tap "Report a problem" on their listing.</p>
 
 <section class="add">
   <h2>Are you a tattoo artist?</h2>
